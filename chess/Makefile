@@ -1,0 +1,28 @@
+NAME	=	chess
+
+SRC	=	chess.c				\
+		board/board.c		\
+		tools/colors.c		\
+		tools/pieces.c
+
+OBJ	=	$(SRC:.c=.o)
+
+CC	=	cc
+CFLAGS	=	-std=c11 -D_XOPEN_SOURCE_EXTENDED -Wall -Wextra
+LDLIBS	=	-lncursesw
+
+all: $(NAME)
+	rm -f *.o
+
+$(NAME):	$(OBJ)
+	$(CC) $(OBJ) -o $(NAME) $(LDLIBS)
+
+clean:
+	rm -f $(OBJ)
+
+fclean:	clean
+	rm -f $(NAME)
+
+re:	fclean all
+
+.PHONY:	all clean fclean re

@@ -70,7 +70,7 @@ t_board **board_creation(void) {
     }
     init_pieces(chessboard);
     return (chessboard);
-} // MISSING iNFOS IN STRUCTURE
+}
 
 void board_display(t_board **chessboard) {
     char digit = '8';
