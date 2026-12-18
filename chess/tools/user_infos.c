@@ -1,9 +1,9 @@
 #include <ncursesw/curses.h>
- #include <string.h>
+#include <string.h>
 
 #include "../all.h"
 
-void user_infos(t_game *game) {
+void game_infos(t_game *game) {
     char *pieces[7] = { "NONE", "PAWN", "KNIGHT", "BISHOP", "ROOK", "QUEEN", "KING" };
     char *color[3] = { "WHITE", "BLACK" };
     mvprintw(9, 122, "CURSOR       SELECTED");
