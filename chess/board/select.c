@@ -8,9 +8,8 @@ void selected(t_game *game, wint_t key) {
 
     if (key != ' ')
         return;
-    if (game->board[cur->row][cur->col].type && (cur->col != selected->col || cur->row != selected->row)) // select
+    if (game->turn == game->board[game->cursor.row][game->cursor.col].color && game->board[cur->row][cur->col].type && (cur->col != selected->col || cur->row != selected->row)) // select
         game->selected = *cur;
     else if (!game->board[cur->row][cur->col].type || (cur->col == selected->col && cur->row == selected->row)) // unselect
         game->selected = (t_pos){-1, -1};
 }
-// a changer pour ne pouvoir selectionner que ses propres pieces
