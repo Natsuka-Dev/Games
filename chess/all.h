@@ -1,17 +1,44 @@
-#include <wchar.h>
-
 #pragma once
 
-typedef struct s_board {
-    bool is_free;
-    int color;
-    const wchar_t **piece;
-}   t_board;
+#include <wchar.h>
+#include <stdbool.h>
 
-t_board **board_creation(void);
+typedef enum e_piece { NONE = 0, PAWN, KNIGHT, BISHOP, ROOK, QUEEN, KING } t_piece;
+typedef enum e_color { C_WHITE = 0, C_BLACK = 1 } t_color;
+typedef enum e_status { STALEMATE, CHECK, CHACKMATE, ONGOING } t_status;
+
+typedef struct s_cell {
+    t_piece type;
+    t_color color;
+}           t_cell;
+
+typedef struct s_pos {
+    int col;
+    int row;
+} t_pos;
+
+typedef struct s_castling {
+    bool    white_short_castling;
+    bool    black_short_castling;
+    bool    white_long_castling;
+    bool    black_long_castling;
+}           t_castling;
+
+typedef struct s_game { // en passant a rajouter
+    t_cell      board[8][8];
+    t_color     turn;
+    t_pos       cursor;
+    t_pos       selected;
+    t_castling castling;
+    unsigned int number_of_moves;
+    t_pos    en_passant; 
+    t_status status;
+}   t_game;
+
+void    game_init(t_game *game);
 void    set_colors(void);
-void    board_display(t_board **chessboard);
-void move_board(wint_t key, unsigned int *pos);
+void    board_display(t_game *game);
+void    move_board(t_game *game, wint_t key);
 
 extern const wchar_t *EMPTY[5];
 extern const wchar_t *W_PAWN[5];

@@ -10,15 +10,10 @@
 int main(int argc, char **argv) {
     (void)argc;
     (void)argv;
-    unsigned int pos[2] = {0, 0};
+    t_game game;
     wint_t key = 0;
 
-    pos[0] = 0;
-    pos[1] = 0;    
-    t_board **chessboard = board_creation();
-    if (!chessboard)
-        return (1);
-    // 1. Configurer l'environnement UTF-8 et initialiser ncurses
+    game_init(&game);
     setlocale(LC_ALL, "");
     initscr();
     curs_set(0);
@@ -26,15 +21,11 @@ int main(int argc, char **argv) {
     noecho();
     set_colors();
     keypad(stdscr, TRUE);
-
-    // 5. Configurer les options du terminal
-    // TODO: cbreak(), keypad(...)
-
-    while (key != 'q') {
+    while (key != 'Q') {
         key = getch();
         erase();
-        board_display(chessboard);
-        move_board(key, pos);
+        board_display(&game);
+        move_board(&game, key);
         refresh(); // Actualiser l'affichage
     }
     endwin(); // Terminer proprement ncurses
