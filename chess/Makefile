@@ -3,7 +3,8 @@ NAME	=	chess
 SRC	=	chess.c				\
 		board/board.c		\
 		tools/colors.c		\
-		tools/pieces.c
+		tools/pieces.c		\
+		design/pieces.c
 
 OBJ	=	$(SRC:.c=.o)
 

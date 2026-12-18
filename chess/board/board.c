@@ -1,60 +1,58 @@
 #include <stdlib.h>
 #include <ncursesw/curses.h>
+#include <stdbool.h>
 
 #include "../all.h"
 
-#define WHITE_PAWN L'♙'
-#define WHITE_KNIGHT L'♘'
-#define WHITE_BISHOP L'♗'
-#define WHITE_ROOK L'♖'
-#define WHITE_QUEEN L'♕'
-#define WHITE_KING L'♔'
-#define BLACK_PAWN L'♟'
-#define BLACK_KNIGHT L'♞'
-#define BLACK_BISHOP L'♝'
-#define BLACK_ROOK L'♜'
-#define BLACK_QUEEN L'♛'
-#define BLACK_KING L'♚'
-#define EMPTY L' '
+#define ROWS 5
+#define COLS 13
+
+
 
 void init_pieces(t_board **chessboard) {
     for (int i = 1; i < 7; i++) {
         for (int k = 0; k < 8; k++) {
             if (i == 1) {
-                chessboard[i][k].piece = BLACK_PAWN;
+                chessboard[i][k].piece = B_PAWN;
                 chessboard[i][k].is_free = false;
+                chessboard[i][k].color = 1;
             }
             else if (i == 6) {
-                chessboard[i][k].piece = WHITE_PAWN;
-                chessboard[i][k].is_free = false;   
+                chessboard[i][k].piece = W_PAWN;
+                chessboard[i][k].is_free = false;
+                chessboard[i][k].color = 0;
             }
             else {
             chessboard[i][k].piece = EMPTY;
-            chessboard[i][k].is_free = true;                
+            chessboard[i][k].is_free = true;
+            chessboard[i][k].color = 0;
             }
         }
     }
     for (int m = 0; m < 8; m++) {
         chessboard[0][m].is_free = false;
+        chessboard[0][m].color = 1;
         chessboard[7][m].is_free = false;
-    }
-    chessboard[0][0].piece = BLACK_ROOK;
-    chessboard[0][1].piece = BLACK_KNIGHT;
-    chessboard[0][2].piece = BLACK_BISHOP;
-    chessboard[0][3].piece = BLACK_QUEEN;
-    chessboard[0][4].piece = BLACK_KING;
-    chessboard[0][5].piece = BLACK_BISHOP;
-    chessboard[0][6].piece = BLACK_KNIGHT;
-    chessboard[0][7].piece = BLACK_ROOK;
+        chessboard[7][m].color = 0;
 
-    chessboard[7][0].piece = WHITE_ROOK;
-    chessboard[7][1].piece = WHITE_KNIGHT;
-    chessboard[7][2].piece = WHITE_BISHOP;
-    chessboard[7][3].piece = WHITE_QUEEN;
-    chessboard[7][4].piece = WHITE_KING;
-    chessboard[7][5].piece = WHITE_BISHOP;
-    chessboard[7][6].piece = WHITE_KNIGHT;
-    chessboard[7][7].piece = WHITE_ROOK;
+    }
+    chessboard[0][0].piece = B_ROOK;
+    chessboard[0][1].piece = B_KNIGHT;
+    chessboard[0][2].piece = B_BISHOP;
+    chessboard[0][3].piece = B_QUEEN;
+    chessboard[0][4].piece = B_KING;
+    chessboard[0][5].piece = B_BISHOP;
+    chessboard[0][6].piece = B_KNIGHT;
+    chessboard[0][7].piece = B_ROOK;
+
+    chessboard[7][0].piece = W_ROOK;
+    chessboard[7][1].piece = W_KNIGHT;
+    chessboard[7][2].piece = W_BISHOP;
+    chessboard[7][3].piece = W_QUEEN;
+    chessboard[7][4].piece = W_KING;
+    chessboard[7][5].piece = W_BISHOP;
+    chessboard[7][6].piece = W_KNIGHT;
+    chessboard[7][7].piece = W_ROOK;
 }
 
 t_board **board_creation(void) {
@@ -73,15 +71,43 @@ t_board **board_creation(void) {
 }
 
 void board_display(t_board **chessboard) {
-    char digit = '8';
-    for (int k = 0; k < 8; k++) {
-        addch(digit--);
-        addch(' ');
-        // addwstr(L"♔");
-        for (int i = 0; i < 8; i++) {
-            addnwstr(&chessboard[k][i].piece, 1);
-        }
-        addstr("\n");
+    unsigned int    x = 0;
+    unsigned int    y = 0;
+    unsigned int    count = 0;
+
+    for (int p = 0; p < 40; p++) {
+        attron(COLOR_PAIR(7));
+        mvaddwstr(p, 0, DIGITS[p]);
+        attroff(COLOR_PAIR(7));
     }
-    addstr("  a b c d e f g h\n");
+    for (int k = 0; k < 8; k++) {
+        for (int i = 0; i < 8; i++) {
+            for (int z = 0; z < 5; z++) {
+                y = k * 5 + z;
+                x = i * 13 + 5;
+                attron(COLOR_PAIR((count & 1) + ((chessboard[k][i].color == 1) * 2) + 1));
+                mvaddnwstr(y, x, chessboard[k][i].piece[z], 13);
+                attroff(COLOR_PAIR((count & 1) + ((chessboard[k][i].color == 1) * 2) + 1));
+            }
+            count++;
+        }
+        count++;
+    }
+}
+
+void move_board(wint_t key, unsigned int *pos) {
+    if (key == KEY_RIGHT && pos[0] < 7)
+        pos[0] += 1;
+    else if (key == KEY_LEFT && pos[0])
+        pos[0] -= 1;
+    else if (key == KEY_UP && pos[1])
+        pos[1] -= 1;
+    else if (key == KEY_DOWN && pos[1] < 7)
+        pos[1] += 1;
+    for (int z = 0; z < 4; z++) {
+        attron(COLOR_PAIR(5 + ((pos[0] + pos[1]) & 1)));
+        mvaddnwstr(pos[1] * ROWS + (z / 2) * (ROWS - 1),
+                   pos[0] * COLS + (z % 2) * (COLS - 1), CURSOR[z], 1);
+        attroff(COLOR_PAIR(5 + ((pos[0] + pos[1]) & 1)));
+    }
 }
