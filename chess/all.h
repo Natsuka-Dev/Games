@@ -28,3 +28,4 @@ extern const wchar_t *W_KING[5];
 extern const wchar_t *B_KING[5];
 extern const wchar_t *DIGITS[40];
 extern const wchar_t *CURSOR[4];
+extern const wchar_t *LETTERS[3];

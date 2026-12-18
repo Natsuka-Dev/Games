@@ -84,7 +84,7 @@ void board_display(t_board **chessboard) {
         for (int i = 0; i < 8; i++) {
             for (int z = 0; z < 5; z++) {
                 y = k * 5 + z;
-                x = i * 13 + 5;
+                x = i * 13 + 7;
                 attron(COLOR_PAIR((count & 1) + ((chessboard[k][i].color == 1) * 2) + 1));
                 mvaddnwstr(y, x, chessboard[k][i].piece[z], 13);
                 attroff(COLOR_PAIR((count & 1) + ((chessboard[k][i].color == 1) * 2) + 1));
@@ -92,6 +92,11 @@ void board_display(t_board **chessboard) {
             count++;
         }
         count++;
+    }
+    for (int q = 0; q < 3; q++) {
+        attron(COLOR_PAIR(7));
+        mvaddwstr(q + 40, 0, LETTERS[q]);
+        attroff(COLOR_PAIR(7));
     }
 }
 
@@ -107,7 +112,7 @@ void move_board(wint_t key, unsigned int *pos) {
     for (int z = 0; z < 4; z++) {
         attron(COLOR_PAIR(5 + ((pos[0] + pos[1]) & 1)));
         mvaddnwstr(pos[1] * ROWS + (z / 2) * (ROWS - 1),
-                   pos[0] * COLS + (z % 2) * (COLS - 1), CURSOR[z], 1);
+                   pos[0] * COLS + (z % 2) * (COLS - 1) + 7, CURSOR[z], 1);
         attroff(COLOR_PAIR(5 + ((pos[0] + pos[1]) & 1)));
     }
 }
