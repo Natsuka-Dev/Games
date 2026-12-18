@@ -7,20 +7,18 @@
 #define ROWS 5
 #define COLS 13
 
-
-
-static const wchar_t **SPRITES[2][7] = {
+static const wchar_t **drawings[2][7] = {
     { EMPTY, W_PAWN, W_KNIGHT, W_BISHOP, W_ROOK, W_QUEEN, W_KING },
     { EMPTY, B_PAWN, B_KNIGHT, B_BISHOP, B_ROOK, B_QUEEN, B_KING },
 };
 
 void init_pieces(t_game *game) {
-    const t_piece back[8] = { ROOK, KNIGHT, BISHOP, QUEEN, KING, BISHOP, KNIGHT, ROOK };
+    const t_piece pieces[8] = { ROOK, KNIGHT, BISHOP, QUEEN, KING, BISHOP, KNIGHT, ROOK };
 
     for (int i = 0; i < 8; i++) {
         for (int k = 0; k < 8; k++) {
             if (i == 0 || i == 7)
-                game->board[i][k].type = back[k];
+                game->board[i][k].type = pieces[k];
             else if (i == 1 || i == 6)
                 game->board[i][k].type = PAWN;
             else
@@ -57,7 +55,7 @@ void board_display(t_game *game) {
                 y = k * 5 + z;
                 x = i * 13 + 7;
                 attron(COLOR_PAIR((count & 1) + ((game->board[k][i].color == C_BLACK) * 2) + 1));
-                mvaddnwstr(y, x, SPRITES[game->board[k][i].color][game->board[k][i].type][z], 13);
+                mvaddnwstr(y, x, drawings[game->board[k][i].color][game->board[k][i].type][z], 13);
                 attroff(COLOR_PAIR((count & 1) + ((game->board[k][i].color == C_BLACK) * 2) + 1));
             }
             count++;
