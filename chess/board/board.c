@@ -46,10 +46,13 @@ void move_board(t_game *game, wint_t key) {
     else if (key == KEY_DOWN && pos->row < 7)
         pos->row += 1;
     for (int z = 0; z < 4; z++) {
-        attron(COLOR_PAIR(5 + ((pos->col + pos->row) & 1)));
+        int color = 3 + ((pos->col + pos->row) & 1);
+        if (game->cursor.row == game->selected.row && game->cursor.col == game->selected.col)
+            color += 2;
+        attron(COLOR_PAIR(color));
         mvaddnwstr(pos->row * ROWS + (z / 2) * (ROWS - 1),
                    pos->col * COLS + (z % 2) * (COLS - 1) + 7, CURSOR[z], 1);
-        attroff(COLOR_PAIR(5 + ((pos->col + pos->row) & 1)));
+        attroff(COLOR_PAIR(color));
     }
 }
 
@@ -58,6 +61,7 @@ void board_display(t_game *game, wint_t key) {
     unsigned int    y = 0;
     unsigned int    count = 0;
 
+    selected(game, key); /* update the state before drawing */
     for (int p = 0; p < 40; p++) { /* Digits (left side) */
         attron(COLOR_PAIR(7));
         mvaddwstr(p, 0, DIGITS[p]);
@@ -68,9 +72,12 @@ void board_display(t_game *game, wint_t key) {
             for (int z = 0; z < 5; z++) {
                 y = k * 5 + z;
                 x = i * 13 + 7;
-                attron(COLOR_PAIR((count & 1) + 1) | A_BOLD);
+                int pair = (count & 1) + 1;
+                if (k == game->selected.row && i == game->selected.col)
+                    pair += 9;
+                attron(COLOR_PAIR(pair) | A_BOLD);
                 mvaddnwstr(y, x, drawings[game->board[k][i].color][game->board[k][i].type][z], 13);
-                attroff(COLOR_PAIR((count & 1) + ((game->board[k][i].color == C_BLACK) * 2) + 1) | A_BOLD);
+                attroff(COLOR_PAIR(pair) | A_BOLD);
             }
             count++;
         }
@@ -87,7 +94,6 @@ void board_display(t_game *game, wint_t key) {
         attroff(COLOR_PAIR(7));
     }
     move_board(game, key);
-    selected(game, key);
     user_infos(game);
 }
 

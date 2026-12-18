@@ -2,7 +2,7 @@
 
 My own **chess** game, played in the terminal. It is written in **C** with **ncursesw** for display and keyboard input.
 
-Every piece is a hand-drawn piece of Unicode art, 13 characters wide and 5 lines tall. The board is a green and beige checkerboard, the ranks and files are written in big box-drawing digits and letters, and a cursor moves from square to square with the arrow keys.
+Every piece is a hand-drawn piece of Unicode art, 13 characters wide and 5 lines tall. The board is a green and beige checkerboard, the ranks and files are written in big box-drawing digits and letters, a cursor moves from square to square with the arrow keys, and the space bar selects a piece. An info panel on the right shows the `EPICHESS` title and the state of the game.
 
 ```
          =_=_=_=_=      _──╱╲_         ╭╮            ●         __╬__          ╭╮         _──╱╲_     =_=_=_=_=
@@ -28,7 +28,7 @@ Every piece is a hand-drawn piece of Unicode art, 13 characters wide and 5 lines
 
 <sub>Black pieces are filled with `$` and `#`, white pieces are hollow. The `┏ ┓ ┗ ┛` corners are the cursor (here on b7). In the terminal, the squares and the cursor are in color.</sub>
 
-> 🚧 **Work in progress.** The board, the pieces and the cursor are done. Moving pieces and the rules of chess are next. See the [roadmap](#roadmap).
+> 🚧 **Work in progress.** The board, the pieces, the cursor, piece selection and the info panel are done. Moving pieces and the rules of chess are next. See the [roadmap](#roadmap).
 
 ---
 
@@ -52,7 +52,10 @@ Every piece is a hand-drawn piece of Unicode art, 13 characters wide and 5 lines
 - ♜ **12 custom pieces**: a white and a black version of the pawn, knight, bishop, rook, queen and king, each drawn by hand in a 13 × 5 box.
 - 🟩 **Colored checkerboard**: green and light beige squares, with custom RGB colors.
 - 🔢 **Big coordinates**: ranks `1` to `8` on the left and files `A` to `H` below the board, drawn with Unicode box characters.
-- 🎯 **Cursor**: four corner marks around the selected square, moved with the arrow keys and kept inside the board.
+- 🎯 **Cursor**: four red corner marks around the current square, moved with the arrow keys and kept inside the board.
+- ✋ **Selection**: `Space` on a piece highlights its square in a lighter green or beige. The highlight stays until you press `Space` again.
+- 📋 **Info panel**: on the right of the board, the `EPICHESS` title, the cursor and selection coordinates, a move counter (always `0` until pieces can move), and the type and color of the piece under the cursor.
+- 🅱️ **Bold pieces**: every piece is drawn in bold so it stands out from the squares.
 
 ---
 
@@ -63,7 +66,10 @@ Every piece is a hand-drawn piece of Unicode art, 13 characters wide and 5 lines
 - [x] Colored squares
 - [x] Rank and file labels
 - [x] Cursor moved with the arrow keys
-- [ ] Select a piece and move it
+- [x] Select a piece
+- [x] Info panel
+- [ ] Only select your own pieces
+- [ ] Move the selected piece
 - [ ] Legal moves for each piece
 - [ ] Turns (white, then black)
 - [ ] Captures
@@ -87,11 +93,11 @@ Developed and tested on **Linux** (Ubuntu, ARM64 virtual machine).
 
 | Library / header | Used in | Purpose |
 |---|---|---|
-| **ncursesw** (`<ncursesw/curses.h>`, linked with `-lncursesw`) | `chess.c`, `board/board.c`, `tools/colors.c` | Terminal screen, keyboard input, colors (`initscr`, `getch`, `keypad`, `init_color`, `init_pair`, `attron`, `curs_set`…) |
-| **ncurses wide-character API** (`mvaddwstr`, `mvaddnwstr`, enabled with `-D_XOPEN_SOURCE_EXTENDED`) | `board/board.c` | Draws the Unicode pieces, labels and cursor |
+| **ncursesw** (`<ncursesw/curses.h>`, linked with `-lncursesw`) | `chess.c`, `board/`, `tools/` | Terminal screen, keyboard input, colors, text (`initscr`, `getch`, `keypad`, `init_color`, `init_pair`, `attron`, `mvprintw`, `curs_set`…) |
+| **ncurses wide-character API** (`mvaddwstr`, `mvaddnwstr`, enabled with `-D_XOPEN_SOURCE_EXTENDED`) | `board/board.c` | Draws the Unicode pieces, labels, title and cursor |
 | `<locale.h>` (`setlocale`) | `chess.c` | Turns on UTF-8 so the Unicode characters display correctly |
 | `<wchar.h>` (`wchar_t`, `wint_t`) | `all.h`, `design/pieces.c` | Wide-character strings for the drawings |
-| `<stdlib.h>` (`malloc`) | `board/board.c` | Memory for the 8 × 8 board |
+| `<string.h>` (`strcmp`) | `tools/user_infos.c` | Text of the info panel |
 
 To install the ncursesw development files:
 
@@ -103,7 +109,7 @@ sudo apt install libncurses-dev
 
 - A terminal with **UTF-8** and a font that has the box-drawing characters (`╭ ╮ ╰ ╯ ╱ ╲ ┏ ┓…`).
 - **Custom colors** (`can_change_color()`): without them, the green and beige squares will not show up as intended.
-- At least **112 columns × 43 lines**. Maximize the window, or zoom out with `Ctrl` `-` if the board is cut off.
+- At least **168 columns × 43 lines**: 112 for the board, the rest for the info panel. Maximize the window, or zoom out with `Ctrl` `-` if something is cut off.
 
 ---
 
@@ -140,7 +146,7 @@ It then links them against `-lncursesw` into the `chess` executable.
 ./chess
 ```
 
-> The board appears after the **first key press**. Press any arrow key to start.
+The board and the info panel appear right away.
 
 ---
 
@@ -149,7 +155,8 @@ It then links them against `-lncursesw` into the `chess` executable.
 | Key | Action |
 |---|---|
 | `↑` `↓` `←` `→` | Move the cursor from square to square |
-| `q` | Quit |
+| `Space` | Select the piece under the cursor, or unselect it |
+| `Q` (capital) | Quit |
 
 ---
 
@@ -158,31 +165,35 @@ It then links them against `-lncursesw` into the `chess` executable.
 ```
 chess/
 ├── Makefile          # build rules (all, clean, fclean, re)
-├── all.h             # t_board structure, prototypes and extern declarations of the drawings
+├── all.h             # enums, t_game and t_cell structures, prototypes, extern drawings
 ├── chess.c           # ncurses setup and game loop
 ├── board/
-│   └── board.c       # board creation, starting position, board display, cursor
+│   ├── board.c       # starting position, board display, cursor
+│   ├── select.c      # piece selection with the space bar
+│   └── move.c        # (empty for now: moving pieces)
 ├── design/
 │   └── pieces.c      # every Unicode drawing: pieces, digits, letters, cursor corners
 └── tools/
     ├── colors.c      # custom RGB colors and color pairs
-    └── pieces.c      # (empty for now)
+    └── user_infos.c  # info panel and EPICHESS title
 ```
 
 ---
 
 ## How it works
 
-1. **The board** (`board_creation`): an 8 × 8 array of `t_board` squares is allocated. Each square stores:
-   - `piece`: a pointer to the drawing to show (`W_KING`, `B_PAWN`, `EMPTY`…);
-   - `color`: `0` for white, `1` for black;
-   - `is_free`: whether the square is empty.
+1. **The game state** (`t_game`, set up by `game_init`): one structure holds the whole game:
+   - `board`: an 8 × 8 array of `t_cell`, each with a `type` (`NONE`, `PAWN`, `KNIGHT`… `KING`) and a `color` (`C_WHITE` or `C_BLACK`);
+   - `cursor` and `selected`: square positions (row and column from 0 to 7). `selected` is `(-1, -1)` when nothing is selected;
+   - `turn`, `moves`, `castling`, `en_passant` and `status`, ready for the rules of chess.
 
-   `init_pieces` then sets up the starting position.
-2. **The drawings** (`design/pieces.c`): each piece is a `const wchar_t *[5]`, i.e. 5 lines of 13 wide characters. They are constant: moving a piece will only change which drawing a square points to.
-3. **Display** (`board_display`): for each square, the 5 lines of its drawing are written with `mvaddnwstr` at position `(row × 5 + line, 7 + column × 13)`. The color pair depends on the square (`(row + column)` even or odd) and on the piece color. The rank digits are drawn in the left margin and the file letters below the board.
-4. **Cursor** (`move_board`): the selected square is stored as a column and a row from 0 to 7. The arrow keys (`KEY_LEFT`, `KEY_RIGHT`…) change it without leaving the board, and only the four corner characters are drawn, so the piece underneath stays visible.
-5. **Game loop** (`main`): read a key, clear the screen, redraw the board and the cursor, refresh, and repeat until `q` is pressed.
+   `init_pieces` fills the board with the starting position.
+2. **The drawings** (`design/pieces.c`): each piece is a `const wchar_t *[5]`, i.e. 5 lines of 13 wide characters. The `drawings[color][type]` table gives the right drawing for any square, so the board itself only stores types and colors.
+3. **Selection** (`selected`): when `Space` is pressed, it only updates `game->selected`. It selects the piece under the cursor, or clears the selection if that square is already selected or empty. It draws nothing.
+4. **Display** (`board_display`): the selection is updated first. Then for each square, the 5 lines of its drawing are written in bold with `mvaddnwstr` at position `(row × 5 + line, 7 + column × 13)`. The color pair depends on the square (`(row + column)` even or odd) and on whether it is selected: pairs `1`/`2` for normal squares, `10`/`11` for the selected one. The rank digits are drawn in the left margin, the file letters below the board and the title on the right.
+5. **Cursor** (`move_board`): the arrow keys (`KEY_LEFT`, `KEY_RIGHT`…) move the cursor without leaving the board. Only the four corner characters are drawn, in red, so the piece underneath stays visible.
+6. **Info panel** (`user_infos`): written with `mvprintw` from column 123: cursor and selection coordinates, move counter, and the piece under the cursor.
+7. **Game loop** (`main`): draw once, then read a key, clear the screen, redraw everything, refresh, and repeat until `Q` is pressed.
 
 ---
 

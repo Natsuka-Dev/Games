@@ -23,8 +23,10 @@ void    set_colors(void) {
     /* Creating pairs */
     init_pair(1, BLACK, GREEN);
     init_pair(2, BLACK, LIGHT_BEIGE);
-    init_pair(5, RED, GREEN);
-    init_pair(6, RED, LIGHT_BEIGE);
+    init_pair(3, RED, GREEN);
+    init_pair(4, RED, LIGHT_BEIGE);
+    init_pair(5, RED, GREEN_SELECTED);
+    init_pair(6, RED, LIGHT_BEIGE_SELECTED);
     init_pair(7, WHITE, BLACK);
     init_pair(10, BLACK, GREEN_SELECTED);
     init_pair(11, BLACK, LIGHT_BEIGE_SELECTED);

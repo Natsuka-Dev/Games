@@ -10,7 +10,7 @@ void user_infos(t_game *game) {
     mvprintw(10, 123, "row -> %d    row -> %d", game->cursor.row, game->selected.row);
     mvprintw(11, 123, "col -> %d    col -> %d", game->cursor.col, game->selected.col);
     mvprintw(13, 123, "Moves: %d", game->moves);
-    mvprintw(14, 123, "Piece: %s", pieces[game->board[game->cursor.row][game->cursor.col].type]);
+    mvprintw(14, 123, "TYPE: %s", pieces[game->board[game->cursor.row][game->cursor.col].type]);
     mvprintw(15, 123, "Color: %s", !strcmp((pieces[game->board[game->cursor.row][game->cursor.col].type]), "NONE") ? "NONE" : color[game->board[game->cursor.row][game->cursor.col].color]);
 }
 

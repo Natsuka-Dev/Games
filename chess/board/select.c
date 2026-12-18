@@ -3,16 +3,14 @@
 #include "../all.h"
 
 void selected(t_game *game, wint_t key) {
-    int x = game->cursor.row;
-    int y = game->cursor.col;
-    if (key == ' ' && game->board[game->cursor.row][game->cursor.col].type) {
-        game->selected.row = x;
-        game->selected.col = y;
-        int box = game->selected.row + game->selected.col;
-        for (int p = 0; p < 5; p++) {
-            attron(COLOR_PAIR(10 + (box & 1)));
-            mvaddnwstr(5 * x + p, 7 + 13 * y, drawings[game->board[x][y].color][game->board[x][y].type][p],13);
-            attroff(COLOR_PAIR(10 + (box & 1)));
-        }
-    }
+    t_pos *cur = &game->cursor;
+    t_pos *selected = &game->selected;
+
+    if (key != ' ')
+        return;
+    if (game->board[cur->row][cur->col].type && (cur->col != selected->col || cur->row != selected->row)) // select
+        game->selected = *cur;
+    else if (!game->board[cur->row][cur->col].type || (cur->col == selected->col && cur->row == selected->row)) // unselect
+        game->selected = (t_pos){-1, -1};
 }
+// a changer pour ne pouvoir selectionner que ses propres pieces
