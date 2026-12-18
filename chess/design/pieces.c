@@ -49,6 +49,12 @@ const wchar_t *LETTERS[3] = {
     L"            ╵ ╵          └─╯          ╰─╴          └─╯          └─╴          ╵            ╰─╯          ╵ ╵     ",
 };
 
+const wchar_t *TITLE[3] = {
+    L"┌─╴   ┌─╮   ╶┬╴   ╭─╴   ╷ ╷   ┌─╴   ╭─╴   ╭─╴",
+    L"├─    ├─╯    │    │     ├─┤   ├─    ╰─╮   ╰─╮",
+    L"└─╴   ╵     ╶┴╴   ╰─╴   ╵ ╵   └─╴   ╶─╯   ╶─╯",
+};
+
 const wchar_t *CURSOR[4] = { L"┏", L"┓", L"┗", L"┛" };
 
 const wchar_t *EMPTY[5] = {

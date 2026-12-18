@@ -3,6 +3,7 @@
 #include <wchar.h>
 #include <stdbool.h>
 
+/* Structures + enums */
 typedef enum e_piece { NONE = 0, PAWN, KNIGHT, BISHOP, ROOK, QUEEN, KING } t_piece;
 typedef enum e_color { C_WHITE = 0, C_BLACK = 1 } t_color;
 typedef enum e_status { STALEMATE, CHECK, CHACKMATE, ONGOING } t_status;
@@ -30,16 +31,18 @@ typedef struct s_game { // en passant a rajouter
     t_pos       cursor;
     t_pos       selected;
     t_castling castling;
-    unsigned int number_of_moves;
+    unsigned int moves;
     t_pos    en_passant; 
     t_status status;
 }   t_game;
 
+/* FUNCIONS */
 void    game_init(t_game *game);
 void    set_colors(void);
-void    board_display(t_game *game);
-void    move_board(t_game *game, wint_t key);
+void    board_display(t_game *game, wint_t key);
+void    user_infos(t_game *game);
 
+/* PIECES */
 extern const wchar_t *EMPTY[5];
 extern const wchar_t *W_PAWN[5];
 extern const wchar_t *B_PAWN[5];
@@ -56,3 +59,4 @@ extern const wchar_t *B_KING[5];
 extern const wchar_t *DIGITS[40];
 extern const wchar_t *CURSOR[4];
 extern const wchar_t *LETTERS[3];
+extern const wchar_t *TITLE[3];

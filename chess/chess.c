@@ -21,11 +21,11 @@ int main(int argc, char **argv) {
     noecho();
     set_colors();
     keypad(stdscr, TRUE);
+    board_display(&game, key);
     while (key != 'Q') {
         key = getch();
         erase();
-        board_display(&game);
-        move_board(&game, key);
+        board_display(&game, key);
         refresh(); // Actualiser l'affichage
     }
     endwin(); // Terminer proprement ncurses
