@@ -7,6 +7,15 @@
 #define ROWS 5
 #define COLS 13
 
+void switch_color_manually_delete_me(t_game *game, wint_t key) {
+    if (key == '3') {
+        if (game->turn == 0)
+            game->turn = 1;
+        else
+            game->turn = 0;
+    }
+}
+
 void init_pieces(t_game *game) {
     const t_piece pieces[8] = { ROOK, KNIGHT, BISHOP, QUEEN, KING, BISHOP, KNIGHT, ROOK };
 
@@ -61,6 +70,7 @@ void board_display(t_game *game, wint_t key) {
     unsigned int    y = 0;
     unsigned int    count = 0;
 
+    switch_color_manually_delete_me(game, key);
     selected(game, key); /* update the state before drawing */
     for (int p = 0; p < 40; p++) { /* Digits (left side) */
         attron(COLOR_PAIR(7));
@@ -96,4 +106,3 @@ void board_display(t_game *game, wint_t key) {
     move_board(game, key);
     user_infos(game);
 }
-
