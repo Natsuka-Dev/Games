@@ -2,9 +2,11 @@ NAME	=	chess
 
 SRC	=	chess.c				\
 		board/board.c		\
+		board/select.c		\
 		tools/colors.c		\
 		tools/user_infos.c		\
-		design/pieces.c
+		design/pieces.c		\
+		board/move.c
 
 OBJ	=	$(SRC:.c=.o)
 

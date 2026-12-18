@@ -7,11 +7,6 @@
 #define ROWS 5
 #define COLS 13
 
-static const wchar_t **drawings[2][7] = {
-    { EMPTY, W_PAWN, W_KNIGHT, W_BISHOP, W_ROOK, W_QUEEN, W_KING },
-    { EMPTY, B_PAWN, B_KNIGHT, B_BISHOP, B_ROOK, B_QUEEN, B_KING },
-};
-
 void init_pieces(t_game *game) {
     const t_piece pieces[8] = { ROOK, KNIGHT, BISHOP, QUEEN, KING, BISHOP, KNIGHT, ROOK };
 
@@ -38,6 +33,7 @@ void game_init(t_game *game) {
     game->en_passant = (t_pos){-1, -1}; // initialising en passant
     game->status = ONGOING;
 }
+
 void move_board(t_game *game, wint_t key) {
     t_pos *pos = &game->cursor;
 
@@ -62,8 +58,6 @@ void board_display(t_game *game, wint_t key) {
     unsigned int    y = 0;
     unsigned int    count = 0;
 
-    // if (key == KEY_UP || key == KEY_DOWN || key == KEY_LEFT || key == KEY_RIGHT)
-    //     game->moves++;
     for (int p = 0; p < 40; p++) { /* Digits (left side) */
         attron(COLOR_PAIR(7));
         mvaddwstr(p, 0, DIGITS[p]);
@@ -74,7 +68,7 @@ void board_display(t_game *game, wint_t key) {
             for (int z = 0; z < 5; z++) {
                 y = k * 5 + z;
                 x = i * 13 + 7;
-                attron(COLOR_PAIR((count & 1) + ((game->board[k][i].color == C_BLACK) * 2) + 1) | A_BOLD);
+                attron(COLOR_PAIR((count & 1) + 1) | A_BOLD);
                 mvaddnwstr(y, x, drawings[game->board[k][i].color][game->board[k][i].type][z], 13);
                 attroff(COLOR_PAIR((count & 1) + ((game->board[k][i].color == C_BLACK) * 2) + 1) | A_BOLD);
             }
@@ -89,10 +83,11 @@ void board_display(t_game *game, wint_t key) {
     }
     for (int h = 0; h < 3; h++) { /* EPICHESS */
         attron(COLOR_PAIR(7));
-        mvaddwstr(4 + h, 124, TITLE[h]);
+        mvaddwstr(4 + h, 123, TITLE[h]);
         attroff(COLOR_PAIR(7));
     }
     move_board(game, key);
+    selected(game, key);
     user_infos(game);
 }
 

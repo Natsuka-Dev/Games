@@ -1,9 +1,6 @@
-#include <unistd.h>
-#include <stdlib.h>
 #include <locale.h>
 #include <ncursesw/curses.h>
 #include <wchar.h>
-#include <stdbool.h>
 
 #include "all.h"
 

@@ -41,6 +41,7 @@ void    game_init(t_game *game);
 void    set_colors(void);
 void    board_display(t_game *game, wint_t key);
 void    user_infos(t_game *game);
+void    selected(t_game *game, wint_t key);
 
 /* PIECES */
 extern const wchar_t *EMPTY[5];
@@ -60,3 +61,4 @@ extern const wchar_t *DIGITS[40];
 extern const wchar_t *CURSOR[4];
 extern const wchar_t *LETTERS[3];
 extern const wchar_t *TITLE[3];
+extern const wchar_t **drawings[2][7];

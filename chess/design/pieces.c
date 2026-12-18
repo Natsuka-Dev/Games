@@ -50,9 +50,9 @@ const wchar_t *LETTERS[3] = {
 };
 
 const wchar_t *TITLE[3] = {
-    L"┌─╴   ┌─╮   ╶┬╴   ╭─╴   ╷ ╷   ┌─╴   ╭─╴   ╭─╴",
-    L"├─    ├─╯    │    │     ├─┤   ├─    ╰─╮   ╰─╮",
-    L"└─╴   ╵     ╶┴╴   ╰─╴   ╵ ╵   └─╴   ╶─╯   ╶─╯",
+    L" ┌─╴   ┌─╮   ╶┬╴   ╭─╴   ╷ ╷   ┌─╴   ╭─╴   ╭─╴ ",
+    L" ├─    ├─╯    │    │     ├─┤   ├─    ╰─╮   ╰─╮ ",
+    L" └─╴   ╵     ╶┴╴   ╰─╴   ╵ ╵   └─╴   ╶─╯   ╶─╯ ",
 };
 
 const wchar_t *CURSOR[4] = { L"┏", L"┓", L"┗", L"┛" };
@@ -161,8 +161,14 @@ const wchar_t *B_KING[5] = {
     L"  {}$####$}  ",
 };
 
-/*
+const wchar_t **drawings[2][7] = {
+    { EMPTY, W_PAWN, W_KNIGHT, W_BISHOP, W_ROOK, W_QUEEN, W_KING },
+    { EMPTY, B_PAWN, B_KNIGHT, B_BISHOP, B_ROOK, B_QUEEN, B_KING },
+};
 
+
+/*
+            DESIGN
 PAWN
 ┌─────────────┐ ┌─────────────┐
 │     ╭─╮     │ │     ╭─╮     │
