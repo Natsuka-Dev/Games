@@ -44,7 +44,10 @@ void    game_infos(t_game *game);
 void    selected(t_game *game, wint_t key);
 void    display_pieces(t_game *game);
 void    display_menu(void);
-void move_cursor(t_game *game, wint_t key);
+void    move_cursor(t_game *game, wint_t key);
+
+/* Testing functions */
+void display_circles(t_game *game);
 
 /* PIECES */
 extern const wchar_t *EMPTY[5];

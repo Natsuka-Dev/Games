@@ -9,6 +9,8 @@
 #define RED 14
 #define GREEN_SELECTED 15
 #define LIGHT_BEIGE_SELECTED 16
+#define GREEN_CIRCLE 17
+#define LIGHT_BEIGE_CIRCLE 18
 
 void    set_colors(void) {
     start_color();
@@ -20,6 +22,9 @@ void    set_colors(void) {
     init_color(RED, 1000, 0, 0);
     init_color(GREEN_SELECTED, 741, 788, 369);
     init_color(LIGHT_BEIGE_SELECTED, 961, 961, 604);
+    init_color(GREEN_CIRCLE, 792, 796, 706);
+    init_color(LIGHT_BEIGE_CIRCLE, 388, 502, 286);
+
     /* Creating pairs */
     init_pair(1, BLACK, GREEN);
     init_pair(2, BLACK, LIGHT_BEIGE);
@@ -30,4 +35,6 @@ void    set_colors(void) {
     init_pair(7, WHITE, BLACK);
     init_pair(10, BLACK, GREEN_SELECTED);
     init_pair(11, BLACK, LIGHT_BEIGE_SELECTED);
+    init_pair(12, LIGHT_BEIGE_CIRCLE, GREEN);
+    init_pair(13, GREEN_CIRCLE, LIGHT_BEIGE);
 }
