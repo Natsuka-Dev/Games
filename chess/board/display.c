@@ -49,17 +49,17 @@ void display_circles(t_game *game) { // pion
     int color = (game->board[row][col].color == C_WHITE) ? -1 : 1;
 
     if (game->selected.col > -1 && game->board[row][col].type == PAWN) { // PAWN
-        if (!(game->board[row + 1 - ((game->board[row][col].color == C_BLACK) ? 0 : 2)][col].type)) {
+        if (!(game->board[row + 1 - ((game->board[row][col].color == C_BLACK) ? 0 : 2)][col].type)) { // is the next box free
             for (int z = 0; z < 3; z++) {
                 attron(COLOR_PAIR(12 + (!((row + col) & 1))));
-                mvaddwstr((row + color) * 5 + 1 + z, col * 13 + 10, CIRCLE[z]);
+                mvaddwstr((row + color) * 5 + 1 + z, col * 13 + 10, SMALL_SQUARE[z]);
                 attroff(COLOR_PAIR(12 + (!((row + col) & 1))));
             }
-            if ((game->selected.row == (6 - ((color == 1) ? 5 : 0))) && !(game->board[row + 2][col].type)) {
+            if ((game->selected.row == (6 - ((color == 1) ? 5 : 0))) && !(game->board[row + 2 - ((color == 1) ? 0 : 4)][col].type)) { // Did the pawn move + is the box2 free
                 for (int w = 0; w < 3; w++) {
-                    attron(COLOR_PAIR(12 + (!((row + col) & 1))));
-                    mvaddwstr((row + color) * 5 + 1 + w, col * 13 + 10, CIRCLE[w]);
-                    attroff(COLOR_PAIR(12 + (!((row + col) & 1))));
+                    attron(COLOR_PAIR(12 + ((row + col) & 1)));
+                    mvaddwstr((row + color) * 5 + 6 - ((color == -1)? 10 : 0) + w, col * 13 + 10, SMALL_SQUARE[w]);
+                    attroff(COLOR_PAIR(12 + ((row + col) & 1)));
                 }
             }
         }

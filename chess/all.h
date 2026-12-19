@@ -68,4 +68,4 @@ extern const wchar_t *CURSOR[4];
 extern const wchar_t *LETTERS[3];
 extern const wchar_t *TITLE[3];
 extern const wchar_t **drawings[2][7];
-extern const wchar_t *CIRCLE[3];
+extern const wchar_t *SMALL_SQUARE[3];
