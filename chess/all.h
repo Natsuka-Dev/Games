@@ -45,9 +45,12 @@ void    selected(t_game *game, wint_t key);
 void    display_pieces(t_game *game);
 void    display_menu(void);
 void    move_cursor(t_game *game, wint_t key);
+void    display_pawn_circles(t_game *game);
 
 /* Testing functions */
-void display_pawn_circles(t_game *game);
+void    move_piece(t_game *game, wint_t key, t_pos source, t_pos destination, t_piece piece);
+void    move_pawn(t_game *game, wint_t key);
+void    move_all_pieces(t_game *game, wint_t key);
 
 /* PIECES */
 extern const wchar_t *EMPTY[5];
