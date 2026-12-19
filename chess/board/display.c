@@ -43,12 +43,14 @@ void display_menu(void) {
     }
 }
 
-void display_circles(t_game *game) { // pion
+void display_pawn_circles(t_game *game) { // pion
     int row = game->selected.row;
     int col = game->selected.col;
     int color = (game->board[row][col].color == C_WHITE) ? -1 : 1;
 
-    if (game->selected.col > -1 && game->board[row][col].type == PAWN) { // PAWN
+    if (!(game->board[row][col].type == PAWN))
+        return ;
+    if (game->selected.col > -1) { // PAWN
         if (!(game->board[row + 1 - ((game->board[row][col].color == C_BLACK) ? 0 : 2)][col].type)) { // is the next box free
             for (int z = 0; z < 3; z++) {
                 attron(COLOR_PAIR(12 + (!((row + col) & 1))));
@@ -64,7 +66,7 @@ void display_circles(t_game *game) { // pion
             }
         }
         else if (!(game->board[row][col + 1].type)) {
-            // afficher cercle
+            // afficher autre que le square sur la piece a manger
         }
         // if () {
         //     // prendre
@@ -75,16 +77,4 @@ void display_circles(t_game *game) { // pion
         mvprintw(14, 140, "NOTHING SELECTED"); // TO SWITCH LATER
 }
 
-/*
- if (!(game->board[row + 1 - ((game->board[row][col].color == C_BLACK) ? 0 : 2)][col].type)) {
-                attron(COLOR_PAIR(12 + (!((row + col) & 1))));
-                mvaddwstr((row + color) * 5 + 2, col * 13 + 13, CIRCLE);
-                attroff(COLOR_PAIR(12 + (!((row + col) & 1))));
-            if (game->selected.row == (6 - ((game->board[row][col].color == C_BLACK) ? 5 : 0))) {
-
-                if (!(game->board[row][col + 2].type)){
-                    // afficher cercle
-                }
-            }
-        }
-*/
+// promotion

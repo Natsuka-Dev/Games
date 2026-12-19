@@ -44,6 +44,6 @@ void board_display(t_game *game, wint_t key) {
     display_pieces(game);
     display_menu();
     move_cursor(game, key);
-    display_circles(game);
+    display_pawn_circles(game);
     game_infos(game);
 }

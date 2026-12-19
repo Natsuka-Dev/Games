@@ -47,7 +47,7 @@ void    display_menu(void);
 void    move_cursor(t_game *game, wint_t key);
 
 /* Testing functions */
-void display_circles(t_game *game);
+void display_pawn_circles(t_game *game);
 
 /* PIECES */
 extern const wchar_t *EMPTY[5];

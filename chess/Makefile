@@ -6,7 +6,7 @@ SRC	=	chess.c				\
 		tools/colors.c		\
 		tools/user_infos.c		\
 		design/pieces.c		\
-		board/move.c	\
+		board/move_cursor.c	\
 		board/display.c
 
 OBJ	=	$(SRC:.c=.o)
