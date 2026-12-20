@@ -11,6 +11,7 @@ void move_pawn_forward(t_game *game, int row, int col) { // atention a la promot
         game->board[game->selected.row][game->selected.col].type = 0;
         game->selected = (t_pos){-1, -1};
         game->turn = (game->turn) ? 0 : 1;
+        game->moves++;
     }
     else if (game->board[game->cursor.row][game->cursor.col].type == NONE && game->cursor.col == col && game->cursor.row == row + color) {
         game->board[game->cursor.row][game->cursor.col].color = game->turn;
@@ -18,6 +19,7 @@ void move_pawn_forward(t_game *game, int row, int col) { // atention a la promot
         game->board[game->selected.row][game->selected.col].type = 0;
         game->selected = (t_pos){-1, -1};
         game->turn = (game->turn) ? 0 : 1;
+        game->moves++;
     }
 }
 
@@ -32,6 +34,7 @@ void eat_with_pawn(t_game *game, int row, int col) { // atention a la promotion
         game->board[game->selected.row][game->selected.col].type = 0;
         game->selected = (t_pos){-1, -1};
         game->turn = (game->turn) ? 0 : 1;
+        game->moves++;
     }
 }
 
