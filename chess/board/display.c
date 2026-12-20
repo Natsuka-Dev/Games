@@ -46,12 +46,9 @@ void display_menu(void) {
 void display_pawn_circles(t_game *game) { // pion
     int row = game->selected.row;
     int col = game->selected.col;
-    int color;
+    int color = (game->board[row][col].color == C_WHITE) ? -1 : 1;
 
-    if (row < 0 || col < 0) // nothing selected
-        return ;
-    color = (game->board[row][col].color == C_WHITE) ? -1 : 1;
-    if (!(game->board[row][col].type == PAWN))
+    if (row < 0 || col < 0 || !(game->board[row][col].type == PAWN)) // nothing selected
         return ;
     if (game->selected.col > -1) { // PAWN
         if (!(game->board[row + 1 - ((game->turn == C_BLACK) ? 0 : 2)][col].type)) { // is the next box free
@@ -68,23 +65,40 @@ void display_pawn_circles(t_game *game) { // pion
                 }
             }
         }
-        else if (col + 1 < 8 && !(game->board[row][col + 1].type)) {
-            // afficher autre que le square sur la piece a manger
-        }
-        // if () {
-        //     // prendre
-        // }
+    }
+    if (game->selected.col > 0 && game->board[game->selected.row + color][game->selected.col - 1].type && game->board[game->selected.row + color][game->selected.col - 1].color != game->turn) { // Can the pawn eat another piece
+        attron(COLOR_PAIR(12 + ((game->selected.row + game->selected.col) & 1)));
+        mvaddwstr((game->selected.row + color) * 5 + 0, (game->selected.col - 1) * 13 + 7 + 0, IN_DANGER[0]);
+        mvaddwstr((game->selected.row + color) * 5 + 0, (game->selected.col - 1) * 13 + 7 + 11, IN_DANGER[1]);
+        mvaddwstr((game->selected.row + color) * 5 + 1, (game->selected.col - 1) * 13 + 7 + 0, IN_DANGER[2]);
+        mvaddwstr((game->selected.row + color) * 5 + 1, (game->selected.col - 1) * 13 + 7 + 12, IN_DANGER[3]);
+        mvaddwstr((game->selected.row + color) * 5 + 3, (game->selected.col - 1) * 13 + 7 + 0, IN_DANGER[4]);
+        mvaddwstr((game->selected.row + color) * 5 + 3, (game->selected.col - 1) * 13 + 7 + 12, IN_DANGER[5]);
+        mvaddwstr((game->selected.row + color) * 5 + 4, (game->selected.col - 1) * 13 + 7 + 0, IN_DANGER[6]);
+        mvaddwstr((game->selected.row + color) * 5 + 4, (game->selected.col - 1) * 13 + 7 + 11, IN_DANGER[7]);
+        attroff(COLOR_PAIR(12 + ((game->selected.row + game->selected.col) & 1)));
+    }
+    if (game->selected.col > 0 && game->board[game->selected.row + color][game->selected.col + 1].type && game->board[game->selected.row + color][game->selected.col + 1].color != game->turn) {
+        attron(COLOR_PAIR(12 + ((game->selected.row + game->selected.col) & 1)));
+        mvaddwstr((game->selected.row + color) * 5 + 0, (game->selected.col + 1) * 13 + 7 + 0, IN_DANGER[0]);
+        mvaddwstr((game->selected.row + color) * 5 + 0, (game->selected.col + 1) * 13 + 7 + 11, IN_DANGER[1]);
+        mvaddwstr((game->selected.row + color) * 5 + 1, (game->selected.col + 1) * 13 + 7 + 0, IN_DANGER[2]);
+        mvaddwstr((game->selected.row + color) * 5 + 1, (game->selected.col + 1) * 13 + 7 + 12, IN_DANGER[3]);
+        mvaddwstr((game->selected.row + color) * 5 + 3, (game->selected.col + 1) * 13 + 7 + 0, IN_DANGER[4]);
+        mvaddwstr((game->selected.row + color) * 5 + 3, (game->selected.col + 1) * 13 + 7 + 12, IN_DANGER[5]);
+        mvaddwstr((game->selected.row + color) * 5 + 4, (game->selected.col + 1) * 13 + 7 + 0, IN_DANGER[6]);
+        mvaddwstr((game->selected.row + color) * 5 + 4, (game->selected.col + 1) * 13 + 7 + 11, IN_DANGER[7]);
+        attroff(COLOR_PAIR(12 + ((game->selected.row + game->selected.col) & 1)));
     }
 }
 
 void board_display(t_game *game, wint_t key) {
-    switch_color_manually_delete_me(game, key); // delete me later
     selected(game, key);
     move_all_pieces(game, key);
     display_menu();
     display_pieces(game);
-    move_cursor(game, key);
     display_pawn_circles(game);
+    move_cursor(game, key);
     game_infos(game);
     refresh();
 }

@@ -3,15 +3,6 @@
 
 #include "../all.h"
 
-void switch_color_manually_delete_me(t_game *game, wint_t key) {
-    if (key == '3') {
-        if (game->turn == 0)
-            game->turn = 1;
-        else
-            game->turn = 0;
-    }
-}
-
 void init_pieces(t_game *game) {
     const t_piece pieces[8] = { ROOK, KNIGHT, BISHOP, QUEEN, KING, BISHOP, KNIGHT, ROOK };
 
