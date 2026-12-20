@@ -48,6 +48,7 @@ void    move_cursor(t_game *game, wint_t key);
 void    display_pawn_circles(t_game *game);
 
 /* Testing functions */
+void    switch_color_manually_delete_me(t_game *game, wint_t key);
 void    move_pawn(t_game *game);
 void    move_all_pieces(t_game *game, wint_t key);
 

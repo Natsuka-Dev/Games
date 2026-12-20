@@ -23,9 +23,9 @@ int main(int argc, char **argv) {
         key = getch();
         erase();
         board_display(&game, key);
-        refresh(); // Actualiser l'affichage
+        refresh();
     }
-    endwin(); // Terminer proprement ncurses
+    endwin();
     return (0);
 }
 
