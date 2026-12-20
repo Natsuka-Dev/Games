@@ -39,14 +39,3 @@ void game_init(t_game *game) {
     game->status = ONGOING;
 }
 
-void board_display(t_game *game, wint_t key) {
-    switch_color_manually_delete_me(game, key); // delete me later
-    selected(game, key);
-    move_all_pieces(game, key);
-    display_menu();
-    display_pieces(game);
-    move_cursor(game, key);
-    display_pawn_circles(game);
-    game_infos(game);
-    refresh();
-}
