@@ -14,8 +14,8 @@ typedef struct s_cell {
 }           t_cell;
 
 typedef struct s_pos {
-    int col;
     int row;
+    int col;
 } t_pos;
 
 typedef struct s_castling {
@@ -26,14 +26,14 @@ typedef struct s_castling {
 }           t_castling;
 
 typedef struct s_game { // en passant a rajouter
-    t_cell      board[8][8];
-    t_color     turn;
-    t_pos       cursor;
-    t_pos       selected;
-    t_castling castling;
-    unsigned int moves;
-    t_pos    en_passant; 
-    t_status status;
+    t_cell          board[8][8];
+    t_color         turn;
+    t_pos           cursor;
+    t_pos           selected;
+    t_castling      castling;
+    unsigned int    moves;
+    t_pos           en_passant;
+    t_status        status;
 }   t_game;
 
 /* FUNCIONS */
@@ -48,8 +48,7 @@ void    move_cursor(t_game *game, wint_t key);
 void    display_pawn_circles(t_game *game);
 
 /* Testing functions */
-void    move_piece(t_game *game, wint_t key, t_pos source, t_pos destination, t_piece piece);
-void    move_pawn(t_game *game, wint_t key);
+void    move_pawn(t_game *game);
 void    move_all_pieces(t_game *game, wint_t key);
 
 /* PIECES */

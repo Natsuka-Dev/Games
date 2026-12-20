@@ -1,4 +1,5 @@
-#include <stdbool.h>
+#include <ncursesw/curses.h>
+#include <wchar.h>
 
 #include "../all.h"
 
@@ -41,9 +42,11 @@ void game_init(t_game *game) {
 void board_display(t_game *game, wint_t key) {
     switch_color_manually_delete_me(game, key); // delete me later
     selected(game, key);
-    display_pieces(game);
+    move_all_pieces(game, key);
     display_menu();
+    display_pieces(game);
     move_cursor(game, key);
     display_pawn_circles(game);
     game_infos(game);
+    refresh();
 }
