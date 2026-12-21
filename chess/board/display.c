@@ -66,7 +66,7 @@ void display_pawn_circles(t_game *game) { // pion
             }
         }
     }
-    if (game->selected.col > 0 && game->board[game->selected.row + color][game->selected.col - 1].type && game->board[game->selected.row + color][game->selected.col - 1].color != game->turn) { // Can the pawn eat another piece
+    if (game->selected.col - 1 > 0 && game->board[game->selected.row + color][game->selected.col - 1].type && game->board[game->selected.row + color][game->selected.col - 1].color != game->turn) { // Can the pawn eat another piece (to the left)
         attron(COLOR_PAIR(12 + ((game->selected.row + game->selected.col) & 1)));
         mvaddwstr((game->selected.row + color) * 5 + 0, (game->selected.col - 1) * 13 + 7 + 0, IN_DANGER[0]);
         mvaddwstr((game->selected.row + color) * 5 + 0, (game->selected.col - 1) * 13 + 7 + 11, IN_DANGER[1]);
@@ -78,7 +78,7 @@ void display_pawn_circles(t_game *game) { // pion
         mvaddwstr((game->selected.row + color) * 5 + 4, (game->selected.col - 1) * 13 + 7 + 11, IN_DANGER[7]);
         attroff(COLOR_PAIR(12 + ((game->selected.row + game->selected.col) & 1)));
     }
-    if (game->selected.col > 0 && game->board[game->selected.row + color][game->selected.col + 1].type && game->board[game->selected.row + color][game->selected.col + 1].color != game->turn) {
+    if (game->selected.col + 1 < 8 && game->board[game->selected.row + color][game->selected.col + 1].type && game->board[game->selected.row + color][game->selected.col + 1].color != game->turn) { // Can the pawn eat another piece (to the right)
         attron(COLOR_PAIR(12 + ((game->selected.row + game->selected.col) & 1)));
         mvaddwstr((game->selected.row + color) * 5 + 0, (game->selected.col + 1) * 13 + 7 + 0, IN_DANGER[0]);
         mvaddwstr((game->selected.row + color) * 5 + 0, (game->selected.col + 1) * 13 + 7 + 11, IN_DANGER[1]);

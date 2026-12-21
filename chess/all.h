@@ -50,6 +50,7 @@ void    move_pawn(t_game *game);
 void    move_all_pieces(t_game *game, wint_t key);
 
 /* Testing functions */
+void    promotion(t_game *game);
 
 /* PIECES */
 extern const wchar_t *EMPTY[5];

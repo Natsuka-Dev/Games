@@ -20,6 +20,8 @@ void move_pawn_forward(t_game *game, int row, int col) { // atention a la promot
         game->selected = (t_pos){-1, -1};
         game->turn = (game->turn) ? 0 : 1;
         game->moves++;
+        if (!(game->cursor.row) || game->cursor.row == 7)
+        promotion(game);
     }
 }
 
@@ -35,12 +37,33 @@ void eat_with_pawn(t_game *game, int row, int col) { // atention a la promotion
         game->selected = (t_pos){-1, -1};
         game->turn = (game->turn) ? 0 : 1;
         game->moves++;
+        if (!(game->cursor.row) || game->cursor.row == 7)
+            promotion(game);
     }
 }
 
-// void promotion(t_game *game) {
-
-// }
+void promotion(t_game *game) {
+    mvprintw(42, 110, "TEST");
+    mvprintw(42, 115, "TEsT");
+    mvprintw(42, 140, "TEST");
+    mvprintw(42, 160, "TEsT");
+    mvprintw(42, 165, "TEST");
+    mvprintw(42, 170, "TEsT");
+    mvprintw(42, 175, "TEST");
+    mvprintw(42, 180, "TEsT");
+    erase();
+    board_display(game, 'Q');
+    refresh();
+    mvprintw(42, 110, "TEST"); // 111 MIN
+    mvprintw(42, 115, "TEsT");
+    mvprintw(42, 140, "TEST");
+    mvprintw(42, 160, "TEsT"); // 141 middle
+    mvprintw(42, 165, "TEST");
+    mvprintw(42, 170, "TEsT");
+    mvprintw(42, 175, "TEST");
+    mvprintw(42, 180, "TEsT"); // 181 MAX
+    // curseur disparu + interface a droite pour choisir ce que on veut
+}
 
 void move_pawn(t_game *game) {
     int row = game->selected.row;
@@ -51,5 +74,4 @@ void move_pawn(t_game *game) {
     mvprintw(14, 140, "PAWN SELECTED");
     move_pawn_forward(game, row, col);
     eat_with_pawn(game, row, col);
-    // promotion(game);
 }
