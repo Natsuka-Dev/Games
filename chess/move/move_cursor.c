@@ -34,7 +34,10 @@ void move_promotion_cursor(wint_t key, int *limit) {
         *limit -= 1;
     for (int i = 0; i < 4; i++) {
         attron(COLOR_PAIR(15));
-        mvaddnwstr(38 + i, (119 + *limit + 13 * *limit), CURSOR[i], 1);
+        // mvaddnwstr(38 + ((i )) ? 5 : 0), (119 + *limit + 13 * *limit), CURSOR[i], 1);
+
+        mvaddnwstr(38 + (i / 2) * (ROWS - 1),
+            119 + (i % 2) * (COLS - 1) +  *limit * 13 + *limit, CURSOR[i], 1);
         attroff(COLOR_PAIR(15));
     }
     mvprintw(30, 130, "%d", *limit);
