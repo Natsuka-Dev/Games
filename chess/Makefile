@@ -4,14 +4,14 @@ SRC	=	chess.c				\
 		board/board.c		\
 		display/display_all.c	\
 		display/display_info.c	\
+		display/display_infos.c	\
 		display/display_pawn.c	\
 		design/pieces.c		\
 		move/move_cursor.c	\
 		move/move_pawn.c	\
 		move/move_pieces.c	\
 		tools/colors.c		\
-		tools/select.c		\
-		tools/user_infos.c
+		tools/select.c
 
 OBJ	=	$(SRC:.c=.o)
 

@@ -10,18 +10,22 @@ void move_pawn_forward(t_game *game, int row, int col) {
         game->board[game->cursor.row][game->cursor.col].type = PAWN;
         game->board[game->selected.row][game->selected.col].type = 0;
         game->selected = (t_pos){-1, -1};
+        game->en_passant = (t_pos){-1, -1};
         game->turn = (game->turn) ? 0 : 1;
         game->moves++;
+        game->en_passant.row = game->cursor.row;
+        game->en_passant.col = game->cursor.col;
     }
     else if (game->board[game->cursor.row][game->cursor.col].type == NONE && game->cursor.col == col && game->cursor.row == row + color) {
         game->board[game->cursor.row][game->cursor.col].color = game->turn;
         game->board[game->cursor.row][game->cursor.col].type = PAWN;
         game->board[game->selected.row][game->selected.col].type = 0;
         game->selected = (t_pos){-1, -1};
+        game->en_passant = (t_pos){-1, -1};
         game->turn = (game->turn) ? 0 : 1;
         game->moves++;
         if (!(game->cursor.row) || game->cursor.row == 7)
-        promotion(game);
+            promotion(game);
     }
 }
 
@@ -35,6 +39,7 @@ void eat_with_pawn(t_game *game, int row, int col) {
         game->board[game->cursor.row][game->cursor.col].type = PAWN;
         game->board[game->selected.row][game->selected.col].type = 0;
         game->selected = (t_pos){-1, -1};
+        game->en_passant = (t_pos){-1, -1};
         game->turn = (game->turn) ? 0 : 1;
         game->moves++;
         if (!(game->cursor.row) || game->cursor.row == 7)
@@ -68,7 +73,32 @@ void promotion(t_game *game) {
 }
 
 void en_passant(t_game *game) {
-    // if ()
+    int row = game->selected.row;
+    int col = game->selected.col;
+    int color = (game->board[row][col].color == 1) ? 1 : -1;
+
+    if (game->selected.col == -1)
+        return ;
+    if (game->cursor.col == game->en_passant.col && game->cursor.row == game->en_passant.row + color && row == game->en_passant.row && col == game->en_passant.col + 1) {
+        game->board[game->cursor.row][game->cursor.col].color = game->turn;
+        game->board[game->cursor.row][game->cursor.col].type = PAWN;
+        game->board[game->selected.row][game->selected.col].type = 0;
+        game->board[game->en_passant.row][game->en_passant.col].type = 0;
+        game->selected = (t_pos){-1, -1};
+        game->en_passant = (t_pos){-1, -1};
+        game->turn = (game->turn) ? 0 : 1;
+        game->moves++;
+    }
+    if (game->cursor.col == game->en_passant.col && game->cursor.row == game->en_passant.row + color && row == game->en_passant.row && col == game->en_passant.col - 1) {
+        game->board[game->cursor.row][game->cursor.col].color = game->turn;
+        game->board[game->cursor.row][game->cursor.col].type = PAWN;
+        game->board[game->selected.row][game->selected.col].type = 0;
+        game->board[game->en_passant.row][game->en_passant.col].type = 0;
+        game->selected = (t_pos){-1, -1};
+        game->en_passant = (t_pos){-1, -1};
+        game->turn = (game->turn) ? 0 : 1;
+        game->moves++;
+    }
 }
 
 void move_pawn(t_game *game) {
@@ -79,4 +109,5 @@ void move_pawn(t_game *game) {
         return ;
     move_pawn_forward(game, row, col);
     eat_with_pawn(game, row, col);
+    en_passant(game);
 }
