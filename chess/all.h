@@ -50,9 +50,10 @@ void    move_pawn(t_game *game);
 void    move_all_pieces(t_game *game, wint_t key);
 void    promotion(t_game *game);
 void    move_promotion_cursor(wint_t key, int *limit);
+void    diplay_pawn_in_danger(t_game *game);
 
 /* TESTING FUNCIONS */
-void diplay_pawn_in_danger(t_game *game);
+void display_pawn_info(t_game *game);
 
 /* PIECES */
 extern const wchar_t *EMPTY[5];

@@ -41,3 +41,8 @@ void diplay_pawn_in_danger(t_game *game) {
         attroff(COLOR_PAIR(12 + !((game->selected.row + game->selected.col) & 1)));
     }
 } // a remplacer par une fonction qui entoure une pos
+
+void display_pawn_info(t_game *game) {
+    display_pawn_circles(game);
+    diplay_pawn_in_danger(game);
+}

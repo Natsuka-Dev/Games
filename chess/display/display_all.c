@@ -30,8 +30,7 @@ void board_display(t_game *game, wint_t key) {
     move_all_pieces(game, key);
     display_menu();
     display_pieces(game);
-    display_pawn_circles(game);
-    diplay_pawn_in_danger(game);
+    display_pawn_info(game);
     move_cursor(game, key);
     game_infos(game);
     refresh();
