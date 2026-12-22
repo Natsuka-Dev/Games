@@ -19,7 +19,7 @@ int main(int argc, char **argv) {
     set_colors();
     keypad(stdscr, TRUE);
     board_display(&game, key);
-    while (key != 'Q') {
+    while (key != 'Q' && game.status != QUIT) {
         key = getch();
         erase();
         board_display(&game, key);
@@ -28,4 +28,3 @@ int main(int argc, char **argv) {
     endwin();
     return (0);
 }
-

@@ -6,7 +6,7 @@
 /* Structures + enums */
 typedef enum e_piece { NONE = 0, PAWN, KNIGHT, BISHOP, ROOK, QUEEN, KING } t_piece;
 typedef enum e_color { C_WHITE = 0, C_BLACK = 1 } t_color;
-typedef enum e_status { STALEMATE, CHECK, CHACKMATE, ONGOING } t_status;
+typedef enum e_status { STALEMATE, CHECK, CHACKMATE, ONGOING, QUIT } t_status;
 
 typedef struct s_cell {
     t_piece type;

@@ -38,7 +38,7 @@ void diplay_pawn_in_danger(t_game *game) {
 
     if (row < 0 || col < 0 || !(game->board[row][col].type == PAWN)) // nothing selected
         return ;
-    if (game->selected.col - 1 > 0 && game->board[game->selected.row + color][game->selected.col - 1].type && game->board[game->selected.row + color][game->selected.col - 1].color != game->turn) { // Can the pawn eat another piece (to the left)
+    if (game->selected.col - 1 >= 0 && game->board[game->selected.row + color][game->selected.col - 1].type && game->board[game->selected.row + color][game->selected.col - 1].color != game->turn) { // Can the pawn eat another piece (to the left)
         attron(COLOR_PAIR(12 + !((game->selected.row + game->selected.col) & 1)));
         for (int i = 0; i < 4; i++)
             mvaddwstr((game->selected.row + color) * 5 + ((i < 2) ? 0 : 4), (game->selected.col - 1) * 13 + 7 + ((i & 1) ? 12 : 0), IN_DANGER[i]);

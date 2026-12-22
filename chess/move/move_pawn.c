@@ -68,6 +68,10 @@ void promotion(t_game *game) {
         game_infos(game);
         refresh();
         key = getch();
+        if (key == 'Q') {
+            game->status = QUIT;
+            break ;
+        }
     }
     game->board[row][col].type = pieces[limit];
 }
@@ -77,8 +81,6 @@ void en_passant(t_game *game) {
     int col = game->selected.col;
     int color = (game->board[row][col].color == 1) ? 1 : -1;
 
-    if (game->selected.col == -1)
-        return ;
     if (game->cursor.col == game->en_passant.col && game->cursor.row == game->en_passant.row + color && row == game->en_passant.row && col == game->en_passant.col + 1) {
         game->board[game->cursor.row][game->cursor.col].color = game->turn;
         game->board[game->cursor.row][game->cursor.col].type = PAWN;
@@ -105,9 +107,10 @@ void move_pawn(t_game *game) {
     int row = game->selected.row;
     int col = game->selected.col;
 
-    if (game->selected.col < 0) // add verifs
+    if (game->selected.col < 0 && game->board[row][col].type != PAWN) // add verifs
         return ;
     move_pawn_forward(game, row, col);
     eat_with_pawn(game, row, col);
-    en_passant(game);
+    if (game->selected.col >= 0)
+        en_passant(game);
 }
