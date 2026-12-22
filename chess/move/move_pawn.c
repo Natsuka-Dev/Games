@@ -2,7 +2,7 @@
 
 #include "../all.h"
 
-void move_pawn_forward(t_game *game, int row, int col) { // atention a la promotion
+void move_pawn_forward(t_game *game, int row, int col) {
     int color = (game->board[row][col].color == 1) ? 1 : -1;
 
     if (game->board[game->cursor.row][game->cursor.col].type == NONE && game->cursor.col == col && ((color == 1) ? 1 : 6) == row && game->cursor.row == (row + (2 * color))) { // possibility to double "move" forward
@@ -25,7 +25,7 @@ void move_pawn_forward(t_game *game, int row, int col) { // atention a la promot
     }
 }
 
-void eat_with_pawn(t_game *game, int row, int col) { // atention a la promotion
+void eat_with_pawn(t_game *game, int row, int col) {
     int color = (game->board[row][col].color == 1) ? 1 : -1;
     int cursor_row = game->cursor.row;
     int cursor_col = game->cursor.col;
@@ -66,6 +66,10 @@ void promotion(t_game *game) {
     }
     game->board[row][col].type = pieces[limit];
 }
+
+// void en_passant(t_game *game) {
+//     if ()
+// }
 
 void move_pawn(t_game *game) {
     int row = game->selected.row;

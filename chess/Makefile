@@ -2,7 +2,9 @@ NAME	=	chess
 
 SRC	=	chess.c				\
 		board/board.c		\
-		board/display.c		\
+		display/display_all.c	\
+		display/display_info.c	\
+		display/display_pawn.c	\
 		design/pieces.c		\
 		move/move_cursor.c	\
 		move/move_pawn.c	\
@@ -18,10 +20,11 @@ CFLAGS	=	-std=c11 -D_XOPEN_SOURCE_EXTENDED -Wall -Wextra
 LDLIBS	=	-lncursesw
 
 all: $(NAME)
-	rm -f *.o
 
 $(NAME):	$(OBJ)
 	$(CC) $(OBJ) -o $(NAME) $(LDLIBS)
+
+$(OBJ):	all.h
 
 clean:
 	rm -f $(OBJ)

@@ -36,7 +36,7 @@ typedef struct s_game { // en passant a rajouter
     t_status        status;
 }   t_game;
 
-/* FUNCIONS */
+/* APPROVED FUNCIONS */
 void    game_init(t_game *game);
 void    set_colors(void);
 void    board_display(t_game *game, wint_t key);
@@ -48,10 +48,11 @@ void    move_cursor(t_game *game, wint_t key);
 void    display_pawn_circles(t_game *game);
 void    move_pawn(t_game *game);
 void    move_all_pieces(t_game *game, wint_t key);
-
-/* Testing functions */
 void    promotion(t_game *game);
 void    move_promotion_cursor(wint_t key, int *limit);
+
+/* TESTING FUNCIONS */
+void diplay_pawn_in_danger(t_game *game);
 
 /* PIECES */
 extern const wchar_t *EMPTY[5];
@@ -74,3 +75,4 @@ extern const wchar_t *TITLE[3];
 extern const wchar_t **drawings[2][7];
 extern const wchar_t *SMALL_SQUARE[3];
 extern const wchar_t *IN_DANGER[8];
+extern const wchar_t *CIRCLE;

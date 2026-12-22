@@ -1,10 +1,8 @@
 #include <wchar.h>
 
-const wchar_t *SMALL_SQUARE[3] = {  L"┏     ┓", L"       ", L"┗     ┛" };
+const wchar_t *IN_DANGER[8] = { L"╔", L"╗", L"╚", L"╝" };
 
-const wchar_t *IN_DANGER[8] = {  L"┏─", L"─┓",L"╵", L"╵", L"╷", L"╷", L"┗─", L"─┛" };
-
-// const wchar_t *CIRCLE = L"●";
+const wchar_t *CIRCLE = L"●";
 const wchar_t *DIGITS[40] = {
     L"       ",
     L"  ╭─╮  ",
