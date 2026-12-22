@@ -12,7 +12,7 @@ void display_pieces(t_game *game) {
             for (int z = 0; z < 5; z++) {
                 y = k * 5 + z;
                 x = i * 13 + 7;
-                int pair = (count & 1) + 1;
+                int pair = (!(count & 1)) + 1;
                 if (k == game->selected.row && i == game->selected.col)
                     pair += 9;
                 attron(COLOR_PAIR(pair) | A_BOLD);

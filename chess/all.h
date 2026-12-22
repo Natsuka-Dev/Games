@@ -51,6 +51,7 @@ void    move_all_pieces(t_game *game, wint_t key);
 
 /* Testing functions */
 void    promotion(t_game *game);
+void    move_promotion_cursor(wint_t key, int *limit);
 
 /* PIECES */
 extern const wchar_t *EMPTY[5];

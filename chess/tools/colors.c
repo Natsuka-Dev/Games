@@ -37,4 +37,6 @@ void    set_colors(void) {
     init_pair(11, BLACK, LIGHT_BEIGE_SELECTED);
     init_pair(12, LIGHT_BEIGE_CIRCLE, GREEN);
     init_pair(13, GREEN_CIRCLE, LIGHT_BEIGE);
+    init_pair(14, BLACK, WHITE);
+    init_pair(15, RED, 0);
 }

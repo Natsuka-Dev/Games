@@ -43,26 +43,28 @@ void eat_with_pawn(t_game *game, int row, int col) { // atention a la promotion
 }
 
 void promotion(t_game *game) {
-    mvprintw(42, 110, "TEST");
-    mvprintw(42, 115, "TEsT");
-    mvprintw(42, 140, "TEST");
-    mvprintw(42, 160, "TEsT");
-    mvprintw(42, 165, "TEST");
-    mvprintw(42, 170, "TEsT");
-    mvprintw(42, 175, "TEST");
-    mvprintw(42, 180, "TEsT");
-    erase();
-    board_display(game, 'Q');
-    refresh();
-    mvprintw(42, 110, "TEST"); // 111 MIN
-    mvprintw(42, 115, "TEsT");
-    mvprintw(42, 140, "TEST");
-    mvprintw(42, 160, "TEsT"); // 141 middle
-    mvprintw(42, 165, "TEST");
-    mvprintw(42, 170, "TEsT");
-    mvprintw(42, 175, "TEST");
-    mvprintw(42, 180, "TEsT"); // 181 MAX
-    // curseur disparu + interface a droite pour choisir ce que on veut
+    wint_t key = 0;
+    wchar_t row = game->cursor.row;
+    wchar_t col = game->cursor.col;
+    int limit = 0;
+    wchar_t pieces[4] = {QUEEN, ROOK, BISHOP, KNIGHT};
+
+    while (key != ' ') {
+        erase();
+        for (int z = 0; z < 5; z++) {
+            mvaddnwstr(38 + z, 119 + (0 * 13) + 0, drawings[game->board[row][col].color][QUEEN][z], 13);
+            mvaddnwstr(38 + z, 119 + (1 * 13) + 1, drawings[game->board[row][col].color][ROOK][z], 13);
+            mvaddnwstr(38 + z, 119 + (2 * 13) + 2, drawings[game->board[row][col].color][BISHOP][z], 13);
+            mvaddnwstr(38 + z, 119 + (3 * 13) + 3, drawings[game->board[row][col].color][KNIGHT][z], 13);
+        }
+        move_promotion_cursor(key, &limit);
+        display_menu();
+        display_pieces(game);
+        game_infos(game);
+        refresh();
+        key = getch();
+    }
+    game->board[row][col].type = pieces[limit];
 }
 
 void move_pawn(t_game *game) {
