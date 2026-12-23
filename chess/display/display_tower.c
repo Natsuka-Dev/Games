@@ -49,7 +49,7 @@ void display_rook_info(t_game *game) {
             break ;
         }
         attron(COLOR_PAIR(12 + !((row + col + i) & 1)));
-        mvaddnwstr(row * 5 + 2, (col - i) * 13 + 7 + 6, CIRCLE, 1);
+        mvaddnwstr(row * 5 + 2, (col + i) * 13 + 7 + 6, CIRCLE, 1);
         attroff(COLOR_PAIR(12 + !((row + col + i) & 1)));
     }
     for (int i = 1; i < 8; i++) { // going left
