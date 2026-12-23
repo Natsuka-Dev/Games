@@ -210,10 +210,3 @@ chess/
 Game by **Natsuka**
 
 Have fun! ♟️
-
-
-
-## Bugs trouvés
-
-7. Cliquer ailleurs ne désélectionne pas
-select.c:15 contient le commentaire, mais pas le code.

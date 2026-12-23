@@ -70,6 +70,9 @@ void promotion(t_game *game) {
         key = getch();
         if (key == 'Q') {
             game->status = QUIT;
+            erase();
+            endwin();
+            refresh();
             break ;
         }
     }
