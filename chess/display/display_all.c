@@ -34,6 +34,7 @@ void board_display(t_game *game, wint_t key) {
     display_rook_info(game);
     display_bishop_info(game);
     display_queen_info(game);
+    display_knight_info(game);
     move_cursor(game, key);
     game_infos(game);
     refresh();

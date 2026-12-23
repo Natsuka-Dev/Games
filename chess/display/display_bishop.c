@@ -19,7 +19,7 @@ void display_bishop_info(t_game *game) {
                     mvaddnwstr((row + sign[a] * i) * 5 + 2, (col + sign[b] * i) * 13 + 7 + 6, CIRCLE, 1);
                 else if (game->board[game->selected.row + sign[a] * i][game->selected.col + sign[b] * i].type) {
                     for (int k = 0; k < 4; k++)
-                    mvaddwstr(((game->selected.row + sign[a] * i) * 5 + ((k > 1) ? 4 : 0)), (game->selected.col + sign[b] * i) * 13 + 7 + ((k & 1) ? 12 : 0), IN_DANGER[k]);
+                        mvaddwstr(((game->selected.row + sign[a] * i) * 5 + ((k > 1) ? 4 : 0)), (game->selected.col + sign[b] * i) * 13 + 7 + ((k & 1) ? 12 : 0), IN_DANGER[k]);
                     break ;
                 }
             }            
