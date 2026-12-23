@@ -40,6 +40,7 @@ Every piece is a hand-drawn piece of Unicode art, 13 characters wide and 5 lines
 - [Build](#build)
 - [Run](#run)
 - [Controls](#controls)
+- [Design your own pieces](#design-your-own-pieces)
 - [Project structure](#project-structure)
 - [How it works](#how-it-works)
 - [Platform notes](#platform-notes)
@@ -186,6 +187,34 @@ The board and the info panel appear right away.
 | `←` `→` (promotion menu) | Choose the new piece |
 | `Space` (promotion menu) | Confirm the choice |
 | `Q` (capital) | Quit, also from the promotion menu |
+
+---
+
+## Design your own pieces
+
+Don't like my pieces? **Draw your own!** 🎨 Every drawing lives in [`design/pieces.c`](design/pieces.c): change it, run `make`, and your pieces are on the board.
+
+Each piece has a white and a black version (`W_PAWN` / `B_PAWN`, `W_KNIGHT` / `B_KNIGHT`… `W_KING` / `B_KING`). A drawing is 5 strings of 13 characters, one per line of the square:
+
+```c
+const wchar_t *W_KNIGHT[5] = {
+    L"    _──╱╲_   ",
+    L"  ╱╱     .╲  ",
+    L"  ╲╲    ╱╲╱  ",
+    L"  ╱╱    ‾╲   ",
+    L" []_______]  ",
+};
+```
+
+A few rules so your drawing fits in its square:
+
+- **Exactly 5 lines of exactly 13 characters.** Pad with spaces. Only the first 13 characters of a line are drawn, and a shorter line leaves a hole in the square's color.
+- **Keep the `L` before each string**: the drawings are wide-character strings (`wchar_t`).
+- **Use characters that take one column**: letters, digits, symbols and box-drawing characters (`─ │ ╭ ╮ ╱ ╲ ┏ ┓`…) are safe. Emoji, CJK characters and some shapes (`◤ ▛ ◆`…) can be drawn two columns wide or with another font, and spill onto the next square.
+- **Keep the outer columns and rows light.** The cursor (`┏ ┓ ┗ ┛`) and the capture frame (`╔ ╗ ╚ ╝`) are drawn on the four corners of the square, and the move marker `●` in the middle of line 3, column 7, on empty squares.
+- **Make the two colors easy to tell apart.** Every piece is printed in the same black ink, so in my set the black pieces are filled with `$` and `#` and the white ones are left hollow.
+
+You can also restyle the rest of the board in the same file: the move markers (`CIRCLE`, `IN_DANGER`), the cursor corners (`CURSOR`), the rank digits (`DIGITS`), the file letters (`LETTERS`) and the `EPICHESS` title (`TITLE`). The square and marker colors are in [`tools/colors.c`](tools/colors.c).
 
 ---
 

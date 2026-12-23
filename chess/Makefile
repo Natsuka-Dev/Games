@@ -6,6 +6,7 @@ SRC	=	chess.c				\
 		display/display_infos.c	\
 		display/display_pawn.c	\
 		display/display_rook.c	\
+		display/display_bishop.c	\
 		design/pieces.c		\
 		move/move_cursor.c	\
 		move/move_pawn.c	\
