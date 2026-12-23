@@ -53,6 +53,7 @@ void    display_pawn_info(t_game *game);
 
 /* TESTING FUNCIONS */
 void    display_rook_info(t_game *game);
+void    move_rook(t_game *game);
 
 /* PIECES */
 extern const wchar_t *EMPTY[5];

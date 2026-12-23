@@ -1,10 +1,10 @@
-
 #include "../all.h"
 
 void move_all_pieces(t_game *game, wint_t key) {
     if (key != ' ')
         return ;
     move_pawn(game);
+    move_rook(game);
     // move bishop etc
     // move king etc
     if (game->cursor.col != game->selected.col || game->cursor.row != game->selected.row)
