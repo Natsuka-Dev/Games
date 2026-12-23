@@ -5,8 +5,9 @@
 void display_rook_info(t_game *game) {
     int row = game->selected.row;
     int col = game->selected.col;
+
     if (row < 0 || col < 0 || !(game->board[row][col].type == ROOK)) // nothing selected
-    return ;
+        return ;
     for (int i = 1; i < 8; i++) { // going down
         attron(COLOR_PAIR(12 + !((row + col + i) & 1)));
         if (game->selected.row + i > 7 || (game->board[game->selected.row + i][game->selected.col].type && game->board[game->selected.row + i][game->selected.col].color == game->turn))
