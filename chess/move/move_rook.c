@@ -13,6 +13,7 @@ static void update_game_info(t_game *game) {
 void move_rook(t_game *game) {
     int row = game->selected.row;
     int col = game->selected.col;
+
     if (row < 0 || col < 0 || !(game->board[row][col].type == ROOK)) // nothing selected
     return ;
     for (int i = 1; i < 8; i++) { // going down
