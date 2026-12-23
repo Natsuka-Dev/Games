@@ -28,7 +28,7 @@ void display_pieces(t_game *game) {
 void board_display(t_game *game, wint_t key) {
     selected(game, key);
     move_all_pieces(game, key);
-    display_menu();
+    display_menu(game);
     display_pieces(game);
     display_pawn_info(game);
     move_cursor(game, key);

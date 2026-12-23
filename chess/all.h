@@ -43,7 +43,7 @@ void    board_display(t_game *game, wint_t key);
 void    game_infos(t_game *game);
 void    selected(t_game *game, wint_t key);
 void    display_pieces(t_game *game);
-void    display_menu(void);
+void    display_menu(t_game *game);
 void    move_cursor(t_game *game, wint_t key);
 void    move_pawn(t_game *game);
 void    move_all_pieces(t_game *game, wint_t key);

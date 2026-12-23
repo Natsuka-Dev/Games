@@ -63,7 +63,7 @@ void promotion(t_game *game) {
             mvaddnwstr(38 + z, 119 + (3 * 13) + 3, drawings[game->board[row][col].color][KNIGHT][z], 13);
         }
         move_promotion_cursor(key, &limit);
-        display_menu();
+        display_menu(game);
         display_pieces(game);
         game_infos(game);
         refresh();

@@ -215,14 +215,5 @@ Have fun! ♟️
 
 ## Bugs trouvés
 
-2 à 4. Lectures en dehors du plateau (aucun effet visible, mais comportement indéfini en C)
-Elles ont été confirmées avec AddressSanitizer :
-
-Quand rien n'est sélectionné, board[-1][-1] est lu à chaque affichage : display_pawn.c:8 et :37. Le tableau est lu avant le test row < 0.
-Après chaque coup joué, en_passant() est appelée alors que selected vaut déjà -1 : move_pawn.c:78. La lecture a lieu avant le return de la ligne 80.
-Quand on clique la dernière rangée, move_pawn_forward lit board[8] pour un blanc, ou board[-1] pour un noir : move_pawn.c:8. La case du milieu est lue avant de vérifier que le curseur est deux cases devant.
-5. N'importe quelle pièce se déplace comme un pion et devient un pion (problème à venir)
-move_pieces.c:8 appelle move_pawn sans vérifier le type de la pièce sélectionnée. Avec seulement des pions, ça ne se voit pas. Mais avec le plateau complet, un roi sélectionné qui avance d'une case devient un pion.
-
 7. Cliquer ailleurs ne désélectionne pas
 select.c:15 contient le commentaire, mais pas le code.
