@@ -82,5 +82,4 @@ extern const wchar_t *LETTERS[3];
 extern const wchar_t *TITLE[3];
 extern const wchar_t **drawings[2][7];
 extern const wchar_t *SMALL_SQUARE[3];
-extern const wchar_t *IN_DANGER[8];
 extern const wchar_t *CIRCLE;

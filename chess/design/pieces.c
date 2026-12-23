@@ -1,7 +1,5 @@
 #include <wchar.h>
 
-const wchar_t *IN_DANGER[8] = { L"╔", L"╗", L"╚", L"╝" };
-
 const wchar_t *CIRCLE = L"●";
 
 const wchar_t *DIGITS[40] = {

@@ -13,6 +13,8 @@
 #define LIGHT_BEIGE_CIRCLE 18
 #define GREEN_CIRCLE_DARK 19
 #define LIGHT_BEIGE_CIRCLE_DARK 20
+#define GREEN_DANGER 21
+#define LIGHT_BEIGE_DANGER 22
 
 void    set_colors(void) {
     start_color();
@@ -27,6 +29,8 @@ void    set_colors(void) {
     init_color(LIGHT_BEIGE_CIRCLE, 388, 502, 286);
     init_color(GREEN_CIRCLE_DARK, 702, 706, 612);
     init_color(LIGHT_BEIGE_CIRCLE_DARK, 329, 427, 243);
+    init_color(GREEN_DANGER, 560, 560, 330);
+    init_color(LIGHT_BEIGE_DANGER, 820, 760, 560);
 
     init_pair(1, BLACK, GREEN);
     init_pair(2, BLACK, LIGHT_BEIGE);
@@ -41,4 +45,6 @@ void    set_colors(void) {
     init_pair(13, GREEN_CIRCLE_DARK, LIGHT_BEIGE);
     init_pair(14, BLACK, WHITE);
     init_pair(15, RED, 0);
+    init_pair(16, BLACK, GREEN_DANGER);
+    init_pair(17, BLACK, LIGHT_BEIGE_DANGER);
 }

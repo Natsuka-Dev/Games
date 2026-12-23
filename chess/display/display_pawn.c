@@ -26,7 +26,7 @@ void display_pawn_circles(t_game *game) { // pion
         attron(COLOR_PAIR(12 + ((game->en_passant.row + game->en_passant.col) & 1)));
         mvaddnwstr((row + color) * 5 + 2, (col - 1) * 13 + 7 + 6, CIRCLE, 1);
         attroff(COLOR_PAIR(12 + ((game->en_passant.row + game->en_passant.col) & 1)));
-    } // + carré
+    }
 }
 
 void display_pawn_in_danger(t_game *game) {
@@ -35,16 +35,17 @@ void display_pawn_in_danger(t_game *game) {
     int color = (game->board[row][col].color == C_WHITE) ? -1 : 1;
 
     if (game->selected.col - 1 >= 0 && game->board[game->selected.row + color][game->selected.col - 1].type && game->board[game->selected.row + color][game->selected.col - 1].color != game->turn) { // Can the pawn eat another piece (to the left)
-        attron(COLOR_PAIR(12 + !((game->selected.row + game->selected.col) & 1)));
-        for (int i = 0; i < 4; i++)
-            mvaddwstr((game->selected.row + color) * 5 + ((i < 2) ? 0 : 4), (game->selected.col - 1) * 13 + 7 + ((i & 1) ? 12 : 0), IN_DANGER[i]);
-        attroff(COLOR_PAIR(12 + !((game->selected.row + game->selected.col) & 1)));
+        for (int i = 0; i < 5; i++)
+            mvchgat((row + color) * 5 + i, (col - 1) * 13 + 7, 13, A_BOLD, 17 - ((row + color + col - 1) & 1), NULL);
     }
     if (game->selected.col + 1 < 8 && game->board[game->selected.row + color][game->selected.col + 1].type && game->board[game->selected.row + color][game->selected.col + 1].color != game->turn) { // Can the pawn eat another piece (to the right)
-        attron(COLOR_PAIR(12 + !((game->selected.row + game->selected.col) & 1)));
-        for (int i = 0; i < 4; i++)
-            mvaddwstr((game->selected.row + color) * 5 + ((i < 2) ? 0 : 4), (game->selected.col + 1) * 13 + 7 + ((i & 1) ? 12 : 0), IN_DANGER[i]);
-        attroff(COLOR_PAIR(12 + !((game->selected.row + game->selected.col) & 1)));
+        for (int i = 0; i < 5; i++)
+            mvchgat((row + color) * 5 + i, (col + 1) * 13 + 7, 13, A_BOLD, 17 - ((row + color + col + 1) & 1), NULL);
+    }
+    if ((game->en_passant.col == game->selected.col + 1 || game->en_passant.col == game->selected.col - 1) && game->en_passant.row == game->selected.row) {
+        for (int k = 0; k < 5; k++) {
+            mvchgat((game->en_passant.row) * 5 + k, (game->en_passant.col) * 13 + 7, 13, A_BOLD, 17 - (((game->en_passant.row) + (game->en_passant.col)) & 1), NULL);
+        }
     }
 }
 
