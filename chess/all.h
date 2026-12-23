@@ -59,6 +59,7 @@ void    move_queen(t_game *game);
 
 /* TESTING FUNCIONS */
 void display_knight_info(t_game *game);
+void move_knight(t_game *game);
 
 /* PIECES */
 extern const wchar_t *EMPTY[5];

@@ -16,6 +16,7 @@ SRC	=	chess.c						\
 		move/move_rook.c			\
 		move/move_bishop.c			\
 		move/move_queen.c			\
+		move/move_knight.c			\
 		tools/colors.c				\
 		tools/select.c
 
