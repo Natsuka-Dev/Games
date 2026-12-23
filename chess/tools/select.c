@@ -12,5 +12,4 @@ void selected(t_game *game, wint_t key) {
         *selected = (t_pos){-1, -1};
         return;
     }
-    // clic a coté -> unselect
 }
