@@ -52,12 +52,13 @@ void    move_promotion_cursor(wint_t key, int *limit);
 void    display_pawn_info(t_game *game);
 void    display_rook_info(t_game *game);
 void    move_rook(t_game *game);
-void display_bishop_info(t_game *game);
-void move_bishop(t_game *game);
+void    display_bishop_info(t_game *game);
+void    move_bishop(t_game *game);
+void    display_queen_info(t_game *game);
+void    move_queen(t_game *game);
 
 /* TESTING FUNCIONS */
-void display_queen_info(t_game *game);
-void move_queen(t_game *game);
+void display_knight_info(t_game *game);
 
 /* PIECES */
 extern const wchar_t *EMPTY[5];

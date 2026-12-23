@@ -8,6 +8,7 @@ SRC	=	chess.c						\
 		display/display_rook.c		\
 		display/display_bishop.c	\
 		display/display_queen.c		\
+		display/display_knight.c	\
 		design/pieces.c				\
 		move/move_cursor.c			\
 		move/move_pawn.c			\
