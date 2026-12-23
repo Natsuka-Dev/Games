@@ -56,10 +56,11 @@ void    display_bishop_info(t_game *game);
 void    move_bishop(t_game *game);
 void    display_queen_info(t_game *game);
 void    move_queen(t_game *game);
+void    display_knight_info(t_game *game);
+void    move_knight(t_game *game);
 
 /* TESTING FUNCIONS */
-void display_knight_info(t_game *game);
-void move_knight(t_game *game);
+void display_king_info(t_game *game);
 
 /* PIECES */
 extern const wchar_t *EMPTY[5];
