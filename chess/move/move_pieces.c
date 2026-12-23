@@ -5,7 +5,7 @@ void move_all_pieces(t_game *game, wint_t key) {
         return ;
     move_pawn(game);
     move_rook(game);
-    // move bishop etc
+    move_bishop(game);
     // move king etc
     if (game->cursor.col != game->selected.col || game->cursor.row != game->selected.row)
         game->selected = (t_pos){-1, -1}; // unselect after the second click

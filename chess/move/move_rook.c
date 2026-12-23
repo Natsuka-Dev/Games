@@ -1,5 +1,3 @@
-#include <ncursesw/curses.h>
-
 #include "../all.h"
 
 static void update_game_info(t_game *game) {
