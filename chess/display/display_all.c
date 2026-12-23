@@ -31,6 +31,7 @@ void board_display(t_game *game, wint_t key) {
     display_menu(game);
     display_pieces(game);
     display_pawn_info(game);
+    display_rook_info(game);
     move_cursor(game, key);
     game_infos(game);
     refresh();

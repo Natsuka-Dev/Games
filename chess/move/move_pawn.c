@@ -74,6 +74,8 @@ void promotion(t_game *game) {
         }
     }
     game->board[row][col].type = pieces[limit];
+    erase();
+    refresh();
 }
 
 void en_passant(t_game *game) {

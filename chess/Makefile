@@ -5,10 +5,12 @@ SRC	=	chess.c				\
 		display/display_all.c	\
 		display/display_infos.c	\
 		display/display_pawn.c	\
+		display/display_tower.c	\
 		design/pieces.c		\
 		move/move_cursor.c	\
 		move/move_pawn.c	\
 		move/move_pieces.c	\
+		move/move_tower.c	\
 		tools/colors.c		\
 		tools/select.c
 
