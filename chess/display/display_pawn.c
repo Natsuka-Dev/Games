@@ -7,8 +7,6 @@ void display_pawn_circles(t_game *game) { // pion
     int col = game->selected.col;
     int color = (game->board[row][col].color == C_WHITE) ? -1 : 1;
 
-    if (row < 0 || col < 0 || !(game->board[row][col].type == PAWN)) // nothing selected
-        return ;
     if (!(game->board[row + 1 - ((game->turn == C_BLACK) ? 0 : 2)][col].type)) { // is the next box free
         attron(COLOR_PAIR(12 + ((row + col) & 1)));
         mvaddnwstr((row + color) * 5 + 2, col * 13 + 7 + 6, CIRCLE, 1);
@@ -31,13 +29,11 @@ void display_pawn_circles(t_game *game) { // pion
     } // + carré
 }
 
-void diplay_pawn_in_danger(t_game *game) {
+void display_pawn_in_danger(t_game *game) {
     int row = game->selected.row;
     int col = game->selected.col;
     int color = (game->board[row][col].color == C_WHITE) ? -1 : 1;
 
-    if (row < 0 || col < 0 || !(game->board[row][col].type == PAWN)) // nothing selected
-        return ;
     if (game->selected.col - 1 >= 0 && game->board[game->selected.row + color][game->selected.col - 1].type && game->board[game->selected.row + color][game->selected.col - 1].color != game->turn) { // Can the pawn eat another piece (to the left)
         attron(COLOR_PAIR(12 + !((game->selected.row + game->selected.col) & 1)));
         for (int i = 0; i < 4; i++)
@@ -53,6 +49,10 @@ void diplay_pawn_in_danger(t_game *game) {
 }
 
 void display_pawn_info(t_game *game) {
+    int row = game->selected.row;
+    int col = game->selected.col;
+    if (row < 0 || col < 0 || !(game->board[row][col].type == PAWN)) // nothing selected
+        return ;
     display_pawn_circles(game);
-    diplay_pawn_in_danger(game);
+    display_pawn_in_danger(game);
 }

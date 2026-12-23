@@ -3,7 +3,6 @@ NAME	=	chess
 SRC	=	chess.c				\
 		board/board.c		\
 		display/display_all.c	\
-		display/display_info.c	\
 		display/display_infos.c	\
 		display/display_pawn.c	\
 		design/pieces.c		\

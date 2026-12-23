@@ -45,15 +45,13 @@ void    selected(t_game *game, wint_t key);
 void    display_pieces(t_game *game);
 void    display_menu(void);
 void    move_cursor(t_game *game, wint_t key);
-void    display_pawn_circles(t_game *game);
 void    move_pawn(t_game *game);
 void    move_all_pieces(t_game *game, wint_t key);
 void    promotion(t_game *game);
 void    move_promotion_cursor(wint_t key, int *limit);
-void    diplay_pawn_in_danger(t_game *game);
+void    display_pawn_info(t_game *game);
 
 /* TESTING FUNCIONS */
-void display_pawn_info(t_game *game);
 
 /* PIECES */
 extern const wchar_t *EMPTY[5];
