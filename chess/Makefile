@@ -1,20 +1,21 @@
 NAME	=	chess
 
-SRC	=	chess.c				\
-		board/board.c		\
-		display/display_all.c	\
-		display/display_infos.c	\
-		display/display_pawn.c	\
-		display/display_rook.c	\
+SRC	=	chess.c						\
+		board/board.c				\
+		display/display_all.c		\
+		display/display_infos.c		\
+		display/display_pawn.c		\
+		display/display_rook.c		\
 		display/display_bishop.c	\
-		display/display_queen.c	\
-		design/pieces.c		\
-		move/move_cursor.c	\
-		move/move_pawn.c	\
-		move/move_pieces.c	\
-		move/move_rook.c	\
-		move/move_bishop.c	\
-		tools/colors.c		\
+		display/display_queen.c		\
+		design/pieces.c				\
+		move/move_cursor.c			\
+		move/move_pawn.c			\
+		move/move_pieces.c			\
+		move/move_rook.c			\
+		move/move_bishop.c			\
+		move/move_queen.c			\
+		tools/colors.c				\
 		tools/select.c
 
 OBJ	=	$(SRC:.c=.o)
