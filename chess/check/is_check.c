@@ -54,7 +54,7 @@ void is_check(t_game *game, t_color color) {
             break ;
         }
     }
-    for (int a = 0; a < 8; a++) {
+    for (int a = 0; a < 8; a++) { // KNIGHTS
         if ((row + (forward[a] + sides[a])) > 7 || (col + forward[7 - a] + sides[7 - a]) > 7 || (col + (forward[7 - a] + sides[7 - a])) < 0 || (row + forward[a] + sides[a]) < 0 || (game->board[row + (forward[a] + sides[a])][(col + (forward[7 - a] + sides[7 - a]))].type && game->board[row + (forward[a] + sides[a])][(col + (forward[7 - a] + sides[7 - a]))].color == color) || game->board[row + (forward[a] + sides[a])][(col + (forward[7 - a] + sides[7 - a]))].type != KNIGHT)
             continue ;
         game->status = CHECK;
