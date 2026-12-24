@@ -4,10 +4,16 @@ static void update_game_info(t_game *game) {
     game->board[game->cursor.row][game->cursor.col].color = game->turn;
     game->board[game->cursor.row][game->cursor.col].type = KING;
     game->board[game->selected.row][game->selected.col].type = 0;
-    game->castling.black_long_castling = false;
-    game->castling.black_short_castling = false;
-    game->castling.white_long_castling = false;
-    game->castling.white_short_castling = false;
+    if (game->selected.col == 4) {
+        if (game->selected.row == 7) {
+            game->castling.white_short_castling = false;
+            game->castling.white_long_castling = false;
+        }
+        if (!game->selected.row) {
+            game->castling.black_short_castling = false;
+            game->castling.black_long_castling = false;
+        }
+    }
     game->selected = (t_pos){-1, -1};
     game->en_passant = (t_pos){-1, -1};
     game->turn = (game->turn) ? 0 : 1;

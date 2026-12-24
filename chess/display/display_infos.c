@@ -56,6 +56,12 @@ void display_menu(t_game *game) {
     mvprintw(7, 149, "  Color: %s", (!game->board[game->cursor.row][game->cursor.col].type) ? "NONE" : color[game->board[game->cursor.row][game->cursor.col].color]);
     mvprintw(6, 165, "  Moves: %d", game->moves);
     mvprintw(7, 165, "  Turn: %s", game->turn == C_WHITE ? "WHITE" : "BLACK");
+    mvprintw(9, 119, "  CASTLING");
+    mvprintw(10, 118, "  Short White -> %d", game->castling.white_short_castling);
+    mvprintw(11, 118, "  Long White -> %d", game->castling.white_long_castling);
+    mvprintw(12, 118, "  Short Black -> %d", game->castling.black_short_castling);
+    mvprintw(13, 118, "  Long Black -> %d", game->castling.black_long_castling);
+    
     attroff(COLOR_PAIR(9));
 }
 
