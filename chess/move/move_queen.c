@@ -32,7 +32,7 @@ void move_queen(t_game *game) {
     for (int i = 1; i < 8; i++) { // going down
         if (game->selected.row + i <= 7 && game->cursor.col == game->selected.col && game->cursor.row == game->selected.row + i && (!(game->board[game->cursor.row][game->cursor.col].type) || (game->board[game->selected.row][game->selected.col].color != game->board[game->cursor.row][game->cursor.col].color))) {
             update_game_info(game);
-            break ;
+            return ;
         }
         if (game->selected.row + i > 7 || game->board[game->selected.row + i][game->selected.col].type)
             break ;
@@ -40,7 +40,7 @@ void move_queen(t_game *game) {
     for (int i = 1; i < 8; i++) { // going up
         if (game->selected.row - i >= 0 && game->cursor.col == game->selected.col && game->cursor.row == game->selected.row - i && (!(game->board[game->cursor.row][game->cursor.col].type) || (game->board[game->selected.row][game->selected.col].color != game->board[game->cursor.row][game->cursor.col].color))) {
             update_game_info(game);
-            break ;            
+            return ;            
         }
         if (game->selected.row - i < 0 || game->board[game->selected.row - i][game->selected.col].type)
             break ;
@@ -48,7 +48,7 @@ void move_queen(t_game *game) {
     for (int i = 1; i < 8; i++) { // going right
         if (game->selected.col + i <= 7 && game->cursor.col == game->selected.col + i && game->cursor.row == game->selected.row && (!(game->board[game->cursor.row][game->cursor.col].type) || (game->board[game->selected.row][game->selected.col].color != game->board[game->cursor.row][game->cursor.col].color))) {
             update_game_info(game);
-            break ;
+            return ;
         }
         if (game->selected.col + i > 7 || game->board[game->selected.row][game->selected.col + i].type)
         break ;
@@ -56,7 +56,7 @@ void move_queen(t_game *game) {
     for (int i = 1; i < 8; i++) {  // going left
         if (game->selected.col - i >= 0 && game->cursor.col == game->selected.col - i && game->cursor.row == game->selected.row && (!(game->board[game->cursor.row][game->cursor.col].type) || (game->board[game->selected.row][game->selected.col].color != game->board[game->cursor.row][game->cursor.col].color))) {
             update_game_info(game);
-            break ;
+            return ;
         }
         if (game->selected.col - i < 0 || game->board[game->selected.row][game->selected.col - i].type)
             break ;
