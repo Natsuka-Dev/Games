@@ -14,21 +14,21 @@ static t_pos king_pos(t_game *game, t_color color) {
     return (king);
 }
 
-void is_white_check(t_game *game) {
-    t_pos white_king = king_pos(game, C_WHITE);
-    int is_check = 0;
-    int row = white_king.row;
-    int col = white_king.col;
+void is_check(t_game *game, t_color color) {
+    t_pos king = king_pos(game, color);
+    int check = 0;
+    int row = king.row;
+    int col = king.col;
     const int sign[4] = {1, -1, 0, 0};
 
     for (int a = 0; a < 2; a++) {
         for (int b = 0; b < 2; b++) {
             for (int i = 1; i < 8; i++) { // diagonals
-                if (row + sign[a] * i > 7 || row + sign[a] * i < 0 || col + sign[b] * i > 7 || col + sign[b] * i < 0 || (game->board[row + sign[a] * i][col + sign[b] * i].type && game->board[row + sign[a] * i][col + sign[b] * i].color == C_WHITE) || game->board[row + sign[a] * i][col + sign[b] * i].type == PAWN || game->board[row + sign[a] * i][col + sign[b] * i].type == ROOK || game->board[row + sign[a] * i][col + sign[b] * i].type == KNIGHT || game->board[row + sign[a] * i][col + sign[b] * i].type == KING)
+                if (row + sign[a] * i > 7 || row + sign[a] * i < 0 || col + sign[b] * i > 7 || col + sign[b] * i < 0 || (game->board[row + sign[a] * i][col + sign[b] * i].type && game->board[row + sign[a] * i][col + sign[b] * i].color == color) || game->board[row + sign[a] * i][col + sign[b] * i].type == PAWN || game->board[row + sign[a] * i][col + sign[b] * i].type == ROOK || game->board[row + sign[a] * i][col + sign[b] * i].type == KNIGHT || game->board[row + sign[a] * i][col + sign[b] * i].type == KING)
                     break ;
                 else if (game->board[row + sign[a] * i][col + sign[b] * i].type) {
                     game->status = CHECK;
-                    is_check++;
+                    check++;
                     break ;
                 }
             }
@@ -36,16 +36,16 @@ void is_white_check(t_game *game) {
     }
     for (int a = 0; a < 4; a++) {
         for (int i = 1; i < 8; i++) { // lines
-            if (row + sign[a] * i > 7 || row + sign[a] * i < 0 || col + sign[3 - a] * i > 7 || col + sign[3 - a] * i < 0 || (game->board[row + sign[a] * i][col + sign[3 - a] * i].type && game->board[row + sign[a] * i][col + sign[3 - a] * i].color == C_WHITE) || game->board[row + sign[a] * i][col + sign[3 - a] * i].type == PAWN || game->board[row + sign[a] * i][col + sign[3 - a] * i].type == BISHOP || game->board[row + sign[a] * i][col + sign[3 - a] * i].type == KNIGHT || game->board[row + sign[a] * i][col + sign[3 - a] * i].type == KING)
+            if (row + sign[a] * i > 7 || row + sign[a] * i < 0 || col + sign[3 - a] * i > 7 || col + sign[3 - a] * i < 0 || (game->board[row + sign[a] * i][col + sign[3 - a] * i].type && game->board[row + sign[a] * i][col + sign[3 - a] * i].color == color) || game->board[row + sign[a] * i][col + sign[3 - a] * i].type == PAWN || game->board[row + sign[a] * i][col + sign[3 - a] * i].type == BISHOP || game->board[row + sign[a] * i][col + sign[3 - a] * i].type == KNIGHT || game->board[row + sign[a] * i][col + sign[3 - a] * i].type == KING)
                 break ;
             else if (game->board[row + sign[a] * i][col + sign[3 - a] * i].type) {
                 game->status = CHECK;
-                is_check++;
+                check++;
                 break ;
             }
         }
     }
-
-    if (!is_check)
+    // PAWN + KNIGHT
+    if (!check)
         game->status = ONGOING;
 }

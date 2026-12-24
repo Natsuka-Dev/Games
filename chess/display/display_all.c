@@ -36,7 +36,7 @@ void board_display(t_game *game, wint_t key) {
     display_knight_info(game);
     display_king_info(game);
     move_cursor(game, key);
-    is_white_check(game);
+    is_check(game, game->turn);
     display_menu(game);
     refresh();
 }

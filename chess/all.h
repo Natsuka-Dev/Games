@@ -62,7 +62,7 @@ void    move_king(t_game *game);
 void    cancel_castling(t_game *game);
 
 /* TESTING FUNCIONS */
-void is_white_check(t_game *game);
+void is_check(t_game *game, t_color color);
 
 /* PIECES */
 extern const wchar_t *EMPTY[5];
