@@ -14,6 +14,10 @@ t_pos king_pos(t_game *game, t_color color) {
     return (king);
 }
 
+static int next_to_king(t_pos king, int row, int col) { // 1 if (row, col) touches the king
+    return (col - king.col > -2 && col - king.col < 2 && row - king.row > -2 && row - king.row < 2);
+}
+
 bool is_check(t_game *game, t_color color, t_pos pos) {
     t_pos king = king_pos(game, color);
     int check = 0;
@@ -69,6 +73,9 @@ bool is_check(t_game *game, t_color color, t_pos pos) {
         check++;
         break ;
     }
+    t_pos enenmy_king = king_pos(game, (game->turn == C_WHITE) ? C_BLACK : C_WHITE);
+    if (next_to_king(enenmy_king, row, col)) // ENNEMY KING
+        check++;
     if (!check && pos.row == -1 && pos.col == -1)
         game->status = ONGOING;
     return (check > 0);

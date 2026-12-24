@@ -91,35 +91,35 @@ void move_king(t_game *game) {
     return ;
     if (row < 0 || col < 0 || !(game->board[row][col].type == KING)) // nothing selected
     return ;
-    if (game->selected.row + 1 < 8 && game->selected.row + 1 == game->cursor.row && game->selected.col == game->cursor.col && (!game->board[game->cursor.row][game->cursor.col].type || game->board[row + 1][col].color != game->turn)) {
+    if (!is_check(game, (game->turn == C_WHITE) ? C_WHITE : C_BLACK, (t_pos){row + 1, col}) && game->selected.row + 1 < 8 && game->selected.row + 1 == game->cursor.row && game->selected.col == game->cursor.col && (!game->board[game->cursor.row][game->cursor.col].type || game->board[row + 1][col].color != game->turn)) {
         update_game_info(game);
         return ;
     }
-    if (game->selected.row - 1 >= 0 && game->selected.row - 1 == game->cursor.row && game->selected.col == game->cursor.col && (!game->board[game->cursor.row][game->cursor.col].type || game->board[row - 1][col].color != game->turn)) {
+    if (!is_check(game, (game->turn == C_WHITE) ? C_WHITE : C_BLACK, (t_pos){row - 1, col}) && game->selected.row - 1 >= 0 && game->selected.row - 1 == game->cursor.row && game->selected.col == game->cursor.col && (!game->board[game->cursor.row][game->cursor.col].type || game->board[row - 1][col].color != game->turn)) {
         update_game_info(game);
         return ;
     }
-    if (game->selected.col + 1 < 8 && game->selected.col + 1 == game->cursor.col && game->selected.row == game->cursor.row && (!game->board[game->cursor.row][game->cursor.col].type || game->board[row][col + 1].color != game->turn)) {
+    if (!is_check(game, (game->turn == C_WHITE) ? C_WHITE : C_BLACK, (t_pos){row, col + 1}) && game->selected.col + 1 < 8 && game->selected.col + 1 == game->cursor.col && game->selected.row == game->cursor.row && (!game->board[game->cursor.row][game->cursor.col].type || game->board[row][col + 1].color != game->turn)) {
         update_game_info(game);
         return ;
     }
-    if (game->selected.col - 1 >= 0 && game->selected.col - 1 == game->cursor.col && game->selected.row == game->cursor.row && (!game->board[game->cursor.row][game->cursor.col].type || game->board[row][col - 1].color != game->turn)) {
+    if (!is_check(game, (game->turn == C_WHITE) ? C_WHITE : C_BLACK, (t_pos){row, col - 1}) && game->selected.col - 1 >= 0 && game->selected.col - 1 == game->cursor.col && game->selected.row == game->cursor.row && (!game->board[game->cursor.row][game->cursor.col].type || game->board[row][col - 1].color != game->turn)) {
         update_game_info(game);
         return ;
     }
-    if (game->selected.row + 1 < 8 && game->selected.col + 1 < 8 && game->selected.row + 1 == game->cursor.row && game->selected.col + 1 == game->cursor.col && (!game->board[game->cursor.row][game->cursor.col].type || game->board[row + 1][col + 1].color != game->turn)) {
+    if (!is_check(game, (game->turn == C_WHITE) ? C_WHITE : C_BLACK, (t_pos){row + 1, col + 1}) && game->selected.row + 1 < 8 && game->selected.col + 1 < 8 && game->selected.row + 1 == game->cursor.row && game->selected.col + 1 == game->cursor.col && (!game->board[game->cursor.row][game->cursor.col].type || game->board[row + 1][col + 1].color != game->turn)) {
         update_game_info(game);
         return ;
     }
-    if (game->selected.row - 1 >= 0 && game->selected.col - 1 >= 0 && game->selected.row - 1 == game->cursor.row && game->selected.col - 1 == game->cursor.col && (!game->board[game->cursor.row][game->cursor.col].type || game->board[row - 1][col - 1].color != game->turn)) {
+    if (!is_check(game, (game->turn == C_WHITE) ? C_WHITE : C_BLACK, (t_pos){row - 1, col - 1}) && game->selected.row - 1 >= 0 && game->selected.col - 1 >= 0 && game->selected.row - 1 == game->cursor.row && game->selected.col - 1 == game->cursor.col && (!game->board[game->cursor.row][game->cursor.col].type || game->board[row - 1][col - 1].color != game->turn)) {
         update_game_info(game);
         return ;
     }
-    if (game->selected.row - 1 >= 0 && game->selected.col + 1 < 8 && game->selected.row - 1 == game->cursor.row && game->selected.col + 1 == game->cursor.col && (!game->board[game->cursor.row][game->cursor.col].type || game->board[row - 1][col + 1].color != game->turn)) {
+    if (!is_check(game, (game->turn == C_WHITE) ? C_WHITE : C_BLACK, (t_pos){row - 1, col + 1}) && game->selected.row - 1 >= 0 && game->selected.col + 1 < 8 && game->selected.row - 1 == game->cursor.row && game->selected.col + 1 == game->cursor.col && (!game->board[game->cursor.row][game->cursor.col].type || game->board[row - 1][col + 1].color != game->turn)) {
         update_game_info(game);
         return ;
     }
-    if (game->selected.row + 1 < 8 && game->selected.col - 1 >= 0 && game->selected.row + 1 == game->cursor.row && game->selected.col - 1 == game->cursor.col && (!game->board[game->cursor.row][game->cursor.col].type || game->board[row + 1][col - 1].color != game->turn)) {
+    if (!is_check(game, (game->turn == C_WHITE) ? C_WHITE : C_BLACK, (t_pos){row + 1, col - 1}) && game->selected.row + 1 < 8 && game->selected.col - 1 >= 0 && game->selected.row + 1 == game->cursor.row && game->selected.col - 1 == game->cursor.col && (!game->board[game->cursor.row][game->cursor.col].type || game->board[row + 1][col - 1].color != game->turn)) {
         update_game_info(game);
         return ;
     }
