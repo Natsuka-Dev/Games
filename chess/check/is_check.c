@@ -20,6 +20,8 @@ void is_check(t_game *game, t_color color) {
     int row = king.row;
     int col = king.col;
     const int sign[4] = {-1, 1, 0, 0};
+    const int forward[8] = {2, -2, 0, 0, 2, -2, 0, 0};
+    const int sides[8] = {0, 0, 1, -1, 0, 0, -1, 1};
 
     for (int a = 0; a < 2; a++) {
         for (int b = 0; b < 2; b++) {
@@ -52,7 +54,13 @@ void is_check(t_game *game, t_color color) {
             break ;
         }
     }
-    // PAWN + KNIGHT
+    for (int a = 0; a < 8; a++) {
+        if ((row + (forward[a] + sides[a])) > 7 || (col + forward[7 - a] + sides[7 - a]) > 7 || (col + (forward[7 - a] + sides[7 - a])) < 0 || (row + forward[a] + sides[a]) < 0 || (game->board[row + (forward[a] + sides[a])][(col + (forward[7 - a] + sides[7 - a]))].type && game->board[row + (forward[a] + sides[a])][(col + (forward[7 - a] + sides[7 - a]))].color == color) || game->board[row + (forward[a] + sides[a])][(col + (forward[7 - a] + sides[7 - a]))].type != KNIGHT)
+            continue ;
+        game->status = CHECK;
+        check++;
+        break ;
+    }
     if (!check)
         game->status = ONGOING;
 }
