@@ -40,7 +40,6 @@ typedef struct s_game { // en passant a rajouter
 void    game_init(t_game *game);
 void    set_colors(void);
 void    board_display(t_game *game, wint_t key);
-void    game_infos(t_game *game);
 void    selected(t_game *game, wint_t key);
 void    display_pieces(t_game *game);
 void    display_menu(t_game *game);

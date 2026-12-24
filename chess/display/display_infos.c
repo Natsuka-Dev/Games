@@ -3,19 +3,10 @@
 
 #include "../all.h"
 
-void game_infos(t_game *game) {
-    char *pieces[7] = { "NONE", "PAWN", "KNIGHT", "BISHOP", "ROOK", "QUEEN", "KING" };
-    char *color[3] = { "WHITE", "BLACK" };
-    mvprintw(9, 119, "CURSOR         SELECTED         PIECE         INFOS");
-    mvprintw(11, 118, "row -> %d        row -> %d", game->cursor.row, game->selected.row);
-    mvprintw(12, 118, "col -> %d        col -> %d", game->cursor.col, game->selected.col);
-    mvprintw(11, 149, "Type: %s", pieces[game->board[game->cursor.row][game->cursor.col].type]);
-    mvprintw(12, 149, "Color: %s", !strcmp((pieces[game->board[game->cursor.row][game->cursor.col].type]), "NONE") ? "NONE" : color[game->board[game->cursor.row][game->cursor.col].color]);
-    mvprintw(11, 165, "Moves: %d", game->moves);
-    mvprintw(12, 165, "Turn: %s", game->turn == 0 ? "WHITE" : "BLACK");
-}
-
 void display_menu(t_game *game) {
+    char *pieces[7] = { "NONE", "PAWN", "KNIGHT", "BISHOP", "ROOK", "QUEEN", "KING" };
+    char *color[2] = { "WHITE", "BLACK" };
+
     attron(COLOR_PAIR(7));
     for (int p = 3; p < 43; p++) { /* Digits (left side) */
         mvaddwstr(p, 0, DIGITS[p - 3]);
@@ -23,13 +14,55 @@ void display_menu(t_game *game) {
     for (int q = 0; q < 3; q++) { /* Letters (bottom) */
         mvaddwstr(q + 43, 0, LETTERS[q]);
     }
-    for (int h = 0; h < 3; h++) { /* EPICHESS */
-        mvaddwstr(4 + h, 123, TITLE[h]);
-    }
-    for (int i = 15; i < 37; i++) { /* Blackboard */
-        for (int k = 118; k < 174; k++)
+    for (int i = 0; i < 3; i++) { /* Black top line */
+        for (int k = 0; k < 111; k++)
             mvprintw(i, k, " ");
     }
-    mvprintw(15, 120, "%d.", game->moves / 2 + 1); // afficher le board des moves
+    for (int h = 0; h < 3; h++) { /* EPICHESS */
+        mvaddwstr(0 + h, 35, TITLE[h]);
+    }
+    for (int i = 0; i < 46; i++) { /* Right line */
+        for (int k = 111; k < 118; k++)
+            mvprintw(i, k, " ");
+    }
     attroff(COLOR_PAIR(7));
+    attron(COLOR_PAIR(20));
+    for (int i = 118; i < 181; i++) { /* Top timer */
+        for (int k = 0; k < 3; k++)
+            mvprintw(k, i, " ");
+    }
+    mvprintw(1, 135, "Here will be my future timer");
+    attroff(COLOR_PAIR(20));
+    attron(COLOR_PAIR(8));
+    for (int i = 118; i < 181; i++) { /* Bottom timer */
+        for (int k = 43; k < 46; k++)
+            mvprintw(k, i, " ");
+    }
+    mvprintw(44, 135, "Here will be my future timer");
+    attroff(COLOR_PAIR(8));
+    attron(COLOR_PAIR(9));
+    for (int i = 118; i < 181; i++) { /* Background */
+        for (int k = 3; k < 43; k++)
+            mvprintw(k, i, " ");
+    }
+    for (int i = 118; i < 181; i++) { /* Background */
+        for (int k = 42; k < 43; k++)
+            mvprintw(k, i, " ");
+    }
+    mvprintw(4, 119, "  CURSOR         SELECTED         PIECE         INFOS");
+    mvprintw(6, 118, "  row -> %d        row -> %d", game->cursor.row, game->selected.row);
+    mvprintw(7, 118, "  col -> %d        col -> %d", game->cursor.col, game->selected.col);
+    mvprintw(6, 149, "  Type: %s", pieces[game->board[game->cursor.row][game->cursor.col].type]);
+    mvprintw(7, 149, "  Color: %s", (!game->board[game->cursor.row][game->cursor.col].type) ? "NONE" : color[game->board[game->cursor.row][game->cursor.col].color]);
+    mvprintw(6, 165, "  Moves: %d", game->moves);
+    mvprintw(7, 165, "  Turn: %s", game->turn == C_WHITE ? "WHITE" : "BLACK");
+    attroff(COLOR_PAIR(9));
 }
+
+/*
+for (int z = 0; z < 5; z++) {
+    mvaddnwstr(38 + z, 119 + (0 * 13) + 0, drawings[game->board[row][col].color][QUEEN][z], 13);
+    mvaddnwstr(38 + z, 119 + (1 * 13) + 1, drawings[game->board[row][col].color][ROOK][z], 13);
+    mvaddnwstr(38 + z, 119 + (2 * 13) + 2, drawings[game->board[row][col].color][BISHOP][z], 13);
+    mvaddnwstr(38 + z, 119 + (3 * 13) + 3, drawings[game->board[row][col].color][KNIGHT][z], 13);
+*/
