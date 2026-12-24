@@ -21,6 +21,67 @@ static void update_game_info(t_game *game) {
     cancel_castling(game);
 }
 
+static void castling(t_game *game) { // more verifications necessary
+    if (game->status != ONGOING)
+        return ;
+    if (!game->cursor.row) { // C_BLACK
+        if (game->castling.black_long_castling && game->cursor.col == 2) {
+            game->castling.black_long_castling = false;
+            game->castling.black_short_castling = false;
+            game->board[game->cursor.row][game->cursor.col].type = KING;
+            game->board[game->selected.row][game->selected.col].type = 0;
+            game->board[game->cursor.row][game->cursor.col + 1].type = ROOK;
+            game->board[0][0].type = 0;
+            game->selected = (t_pos){-1, -1};
+            game->en_passant = (t_pos){-1, -1};
+            game->turn = (game->turn) ? 0 : 1;
+            game->moves++;
+            return ;
+        }
+        if (game->castling.black_short_castling && game->cursor.col == 6) {
+            game->castling.black_short_castling = false;
+            game->castling.black_long_castling = false;
+            game->board[game->cursor.row][game->cursor.col].type = KING;
+            game->board[game->selected.row][game->selected.col].type = 0;
+            game->board[game->cursor.row][game->cursor.col - 1].type = ROOK;
+            game->board[0][7].type = 0;
+            game->selected = (t_pos){-1, -1};
+            game->en_passant = (t_pos){-1, -1};
+            game->turn = (game->turn) ? 0 : 1;
+            game->moves++;
+            return ;
+        }
+    }
+    if (game->cursor.row == 7) { // C_WHITE
+        if (game->castling.white_long_castling && game->cursor.col == 2) {
+            game->castling.white_long_castling = false;
+            game->castling.white_short_castling = false;
+            game->board[game->cursor.row][game->cursor.col].type = KING;
+            game->board[game->selected.row][game->selected.col].type = 0;
+            game->board[game->cursor.row][game->cursor.col + 1].type = ROOK;
+            game->board[7][0].type = 0;
+            game->selected = (t_pos){-1, -1};
+            game->en_passant = (t_pos){-1, -1};
+            game->turn = (game->turn) ? 0 : 1;
+            game->moves++;
+            return ;
+        }
+        if (game->castling.white_short_castling && game->cursor.col == 6) {
+            game->castling.white_long_castling = false;
+            game->castling.white_short_castling = false;
+            game->board[game->cursor.row][game->cursor.col].type = KING;
+            game->board[game->selected.row][game->selected.col].type = 0;
+            game->board[game->cursor.row][game->cursor.col - 1].type = ROOK;
+            game->board[7][7].type = 0;
+            game->selected = (t_pos){-1, -1};
+            game->en_passant = (t_pos){-1, -1};
+            game->turn = (game->turn) ? 0 : 1;
+            game->moves++;
+            return ;
+        }
+    }
+}
+
 void move_king(t_game *game) {
     int row = game->selected.row;
     int col = game->selected.col;
@@ -59,4 +120,5 @@ void move_king(t_game *game) {
         update_game_info(game);
         return ;
     }
+    castling(game);
 }

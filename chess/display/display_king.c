@@ -14,7 +14,7 @@ static void castling_info(t_game *game) { // is there any check on empty boxes?
             }
         }
         if (game->castling.white_short_castling && !game->board[7][3].type && !game->board[7][2].type && !game->board[7][1].type && game->board[7][0].type == ROOK && game->board[7][0].color == game->turn) {
-            for (int i = 3; i; i--) {
+            for (int i = 3; i > 1; i--) {
                 attron(COLOR_PAIR(12 + (i & 1)));
                 mvaddnwstr((7) * 5 + 5, (i) * 13 + 7 + 6, CIRCLE, 1);
                 attroff(COLOR_PAIR(12 + (i & 1)));
@@ -30,7 +30,7 @@ static void castling_info(t_game *game) { // is there any check on empty boxes?
             }
         }
         if (game->castling.white_short_castling && !game->board[0][3].type && !game->board[0][2].type && !game->board[0][1].type && game->board[0][0].type == ROOK && game->board[0][0].color == game->turn) {
-            for (int i = 3; i; i--) {
+            for (int i = 3; i > 1; i--) {
                 attron(COLOR_PAIR(12 + !(i & 1)));
                 mvaddnwstr((0) * 5 + 5, (i) * 13 + 7 + 6, CIRCLE, 1);
                 attroff(COLOR_PAIR(12 + !(i & 1)));
