@@ -128,4 +128,3 @@ void display_king_info(t_game *game) {
     castling_info(game);
     attroff(COLOR_PAIR(12 + !((row + col) & 1)));
 }
-
