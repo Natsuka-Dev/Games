@@ -13,7 +13,7 @@ static void castling_info(t_game *game) { // is there any check on empty boxes?
                 attroff(COLOR_PAIR(12 + (i & 1)));
             }
         }
-        if (!is_check(game, game->turn, (t_pos){7, 4}) && !is_check(game, game->turn, (t_pos){7, 3}) && !is_check(game, game->turn, (t_pos){7, 2}) && game->castling.white_short_castling && !game->board[7][3].type && !game->board[7][2].type && !game->board[7][1].type && game->board[7][0].type == ROOK && game->board[7][0].color == game->turn) {
+        if (!is_check(game, game->turn, (t_pos){7, 4}) && !is_check(game, game->turn, (t_pos){7, 3}) && !is_check(game, game->turn, (t_pos){7, 2}) && game->castling.white_long_castling && !game->board[7][3].type && !game->board[7][2].type && !game->board[7][1].type && game->board[7][0].type == ROOK && game->board[7][0].color == game->turn) {
             for (int i = 3; i > 1; i--) {
                 attron(COLOR_PAIR(12 + (i & 1)));
                 mvaddnwstr((7) * 5 + 5, (i) * 13 + 7 + 6, CIRCLE, 1);
@@ -22,14 +22,14 @@ static void castling_info(t_game *game) { // is there any check on empty boxes?
         }
     }
     if (game->turn == C_BLACK) {
-        if (!is_check(game, game->turn, (t_pos){0, 6}) && !is_check(game, game->turn, (t_pos){0, 5}) && !is_check(game, game->turn, (t_pos){0, 4}) && game->castling.white_short_castling && !game->board[0][5].type && !game->board[0][6].type && game->board[0][7].type == ROOK && game->board[0][7].color == game->turn) {
+        if (!is_check(game, game->turn, (t_pos){0, 6}) && !is_check(game, game->turn, (t_pos){0, 5}) && !is_check(game, game->turn, (t_pos){0, 4}) && game->castling.black_short_castling && !game->board[0][5].type && !game->board[0][6].type && game->board[0][7].type == ROOK && game->board[0][7].color == game->turn) {
             for (int i = 6; i > 4; i--) {
                 attron(COLOR_PAIR(12 + !(i & 1)));
                 mvaddnwstr((0) * 5 + 5, (i) * 13 + 7 + 6, CIRCLE, 1);
                 attroff(COLOR_PAIR(12 + !(i & 1)));
             }
         }
-        if (!is_check(game, game->turn, (t_pos){0, 4}) && !is_check(game, game->turn, (t_pos){0, 3}) && !is_check(game, game->turn, (t_pos){0, 2}) && game->castling.white_short_castling && !game->board[0][3].type && !game->board[0][2].type && !game->board[0][1].type && game->board[0][0].type == ROOK && game->board[0][0].color == game->turn) {
+        if (!is_check(game, game->turn, (t_pos){0, 4}) && !is_check(game, game->turn, (t_pos){0, 3}) && !is_check(game, game->turn, (t_pos){0, 2}) && game->castling.black_long_castling && !game->board[0][3].type && !game->board[0][2].type && !game->board[0][1].type && game->board[0][0].type == ROOK && game->board[0][0].color == game->turn) {
             for (int i = 3; i > 1; i--) {
                 attron(COLOR_PAIR(12 + !(i & 1)));
                 mvaddnwstr((0) * 5 + 5, (i) * 13 + 7 + 6, CIRCLE, 1);
