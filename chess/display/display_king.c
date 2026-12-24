@@ -2,23 +2,41 @@
 
 #include "../all.h"
 
-static void castling_info(t_game *game) { // tower still here?
+static void castling_info(t_game *game) { // is there any check on empty boxes?
     if (game->status != ONGOING)
         return ;
     if (game->turn == C_WHITE) {
         if (game->castling.white_short_castling && !game->board[7][5].type && !game->board[7][6].type && game->board[7][7].type == ROOK && game->board[7][7].color == game->turn) {
-            mvaddnwstr((7) * 5 + 5, (6) * 13 + 7 + 6, CIRCLE, 1);
-            mvaddnwstr((7) * 5 + 5, (5) * 13 + 7 + 6, CIRCLE, 1);
+            for (int i = 6; i > 4; i--) {
+                attron(COLOR_PAIR(12 + (i & 1)));
+                mvaddnwstr((7) * 5 + 5, (i) * 13 + 7 + 6, CIRCLE, 1);
+                attroff(COLOR_PAIR(12 + (i & 1)));
+            }
         }
         if (game->castling.white_short_castling && !game->board[7][3].type && !game->board[7][2].type && !game->board[7][1].type && game->board[7][0].type == ROOK && game->board[7][0].color == game->turn) {
-            mvaddnwstr((7) * 5 + 5, (3) * 13 + 7 + 6, CIRCLE, 1);
-            mvaddnwstr((7) * 5 + 5, (2) * 13 + 7 + 6, CIRCLE, 1);
-            mvaddnwstr((7) * 5 + 5, (1) * 13 + 7 + 6, CIRCLE, 1);
+            for (int i = 3; i; i--) {
+                attron(COLOR_PAIR(12 + (i & 1)));
+                mvaddnwstr((7) * 5 + 5, (i) * 13 + 7 + 6, CIRCLE, 1);
+                attroff(COLOR_PAIR(12 + (i & 1)));
+            }
         }
     }
-    // if (game->turn == C_BLACK) {
-        
-    // }
+    if (game->turn == C_BLACK) {
+        if (game->castling.white_short_castling && !game->board[0][5].type && !game->board[0][6].type && game->board[0][7].type == ROOK && game->board[0][7].color == game->turn) {
+            for (int i = 6; i > 4; i--) {
+                attron(COLOR_PAIR(12 + !(i & 1)));
+                mvaddnwstr((0) * 5 + 5, (i) * 13 + 7 + 6, CIRCLE, 1);
+                attroff(COLOR_PAIR(12 + !(i & 1)));
+            }
+        }
+        if (game->castling.white_short_castling && !game->board[0][3].type && !game->board[0][2].type && !game->board[0][1].type && game->board[0][0].type == ROOK && game->board[0][0].color == game->turn) {
+            for (int i = 3; i; i--) {
+                attron(COLOR_PAIR(12 + !(i & 1)));
+                mvaddnwstr((0) * 5 + 5, (i) * 13 + 7 + 6, CIRCLE, 1);
+                attroff(COLOR_PAIR(12 + !(i & 1)));
+            }
+        }
+    }
 }
 
 void display_king_info(t_game *game) {
