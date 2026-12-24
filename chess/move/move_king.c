@@ -89,7 +89,6 @@ void move_king(t_game *game) {
 
     if (game->cursor.col - ennemy_king.col > -2 && game->cursor.col - ennemy_king.col < 2 && game->cursor.row - ennemy_king.row > -2 && game->cursor.row - ennemy_king.row < 2) // impossible to move a king next to another one
     return ;
-
     if (row < 0 || col < 0 || !(game->board[row][col].type == KING)) // nothing selected
     return ;
     if (game->selected.row + 1 < 8 && game->selected.row + 1 == game->cursor.row && game->selected.col == game->cursor.col && (!game->board[game->cursor.row][game->cursor.col].type || game->board[row + 1][col].color != game->turn)) {
