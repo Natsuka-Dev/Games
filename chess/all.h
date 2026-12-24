@@ -6,7 +6,7 @@
 /* Structures + enums */
 typedef enum e_piece { NONE = 0, PAWN, KNIGHT, BISHOP, ROOK, QUEEN, KING } t_piece;
 typedef enum e_color { C_WHITE = 0, C_BLACK = 1 } t_color;
-typedef enum e_status { STALEMATE, CHECK, CHACKMATE, ONGOING, QUIT } t_status;
+typedef enum e_status { STALEMATE, CHECK, CHECKMATE, ONGOING, QUIT } t_status;
 
 typedef struct s_cell {
     t_piece type;
@@ -57,11 +57,12 @@ void    display_queen_info(t_game *game);
 void    move_queen(t_game *game);
 void    display_knight_info(t_game *game);
 void    move_knight(t_game *game);
+void    display_king_info(t_game *game);
+void    move_king(t_game *game);
+void    cancel_castling(t_game *game);
 
 /* TESTING FUNCIONS */
-void display_king_info(t_game *game);
-void move_king(t_game *game);
-void cancel_castling(t_game *game);
+void is_white_check(t_game *game);
 
 /* PIECES */
 extern const wchar_t *EMPTY[5];

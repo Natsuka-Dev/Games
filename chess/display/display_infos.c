@@ -61,6 +61,8 @@ void display_menu(t_game *game) {
     mvprintw(11, 118, "  Long White -> %d", game->castling.white_long_castling);
     mvprintw(12, 118, "  Short Black -> %d", game->castling.black_short_castling);
     mvprintw(13, 118, "  Long Black -> %d", game->castling.black_long_castling);
+    mvprintw(9, 145, "  STATUS");
+    mvprintw(10, 145, "  %s", ((game->status == ONGOING) ? "ONGOING" : (game->status == CHECK) ? "CHECK" : "CHECKMATE"));
     
     attroff(COLOR_PAIR(9));
 }
