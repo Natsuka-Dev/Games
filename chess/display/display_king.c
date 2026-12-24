@@ -2,6 +2,25 @@
 
 #include "../all.h"
 
+static void castling_info(t_game *game) { // tower still here?
+    if (game->status != ONGOING)
+        return ;
+    if (game->turn == C_WHITE) {
+        if (game->castling.white_short_castling && !game->board[7][5].type && !game->board[7][6].type && game->board[7][7].type == ROOK && game->board[7][7].color == game->turn) {
+            mvaddnwstr((7) * 5 + 5, (6) * 13 + 7 + 6, CIRCLE, 1);
+            mvaddnwstr((7) * 5 + 5, (5) * 13 + 7 + 6, CIRCLE, 1);
+        }
+        if (game->castling.white_short_castling && !game->board[7][3].type && !game->board[7][2].type && !game->board[7][1].type && game->board[7][0].type == ROOK && game->board[7][0].color == game->turn) {
+            mvaddnwstr((7) * 5 + 5, (3) * 13 + 7 + 6, CIRCLE, 1);
+            mvaddnwstr((7) * 5 + 5, (2) * 13 + 7 + 6, CIRCLE, 1);
+            mvaddnwstr((7) * 5 + 5, (1) * 13 + 7 + 6, CIRCLE, 1);
+        }
+    }
+    // if (game->turn == C_BLACK) {
+        
+    // }
+}
+
 void display_king_info(t_game *game) {
     int row = game->selected.row;
     int col = game->selected.col;
@@ -83,5 +102,7 @@ void display_king_info(t_game *game) {
             }
         }
     }
+    castling_info(game);
     attroff(COLOR_PAIR(12 + !((row + col) & 1)));
 }
+

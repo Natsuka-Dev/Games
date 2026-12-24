@@ -45,6 +45,7 @@ void eat_with_pawn(t_game *game, int row, int col) {
         if (!(game->cursor.row) || game->cursor.row == 7)
             promotion(game);
     }
+    cancel_castling(game);
 }
 
 void promotion(t_game *game) {
@@ -115,6 +116,7 @@ void move_pawn(t_game *game) {
 
     if (row < 0 || col < 0 || game->board[row][col].type != PAWN) // add verifs
         return ;
+    cancel_castling(game);
     move_pawn_forward(game, row, col);
     eat_with_pawn(game, row, col);
     if (game->selected.col >= 0)

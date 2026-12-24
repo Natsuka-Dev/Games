@@ -1,33 +1,33 @@
 #include "../all.h"
 
 static void update_game_info(t_game *game) {
-    if (game->selected.row == 7 && !game->selected.col)
-        game->castling.white_long_castling = false;
-    if (game->selected.row == 7 && game->selected.col == 7)
-        game->castling.white_short_castling = false;
-    if (game->selected.row == 0 && !game->selected.col)
-        game->castling.black_long_castling = false;
-    if (game->selected.row == 0 && game->selected.col == 7)
-        game->castling.black_short_castling = false;
-    if (game->selected.row == 7) {
-        if (game->selected.col == 7)
-            game->castling.white_short_castling = false;
-        if (!game->selected.col)
-            game->castling.white_long_castling = false;
-    }
-    if (!game->selected.row) {
-        if (game->selected.col == 7)
-            game->castling.black_short_castling = false;
-        if (!game->selected.col)
-            game->castling.black_long_castling = false;
-    }
     game->board[game->cursor.row][game->cursor.col].color = game->turn;
     game->board[game->cursor.row][game->cursor.col].type = ROOK;
     game->board[game->selected.row][game->selected.col].type = 0;
+    if (game->selected.row == 7 && game->selected.col == 7)
+        game->castling.white_short_castling = false;
+    if (game->selected.row == 0 && game->selected.col == 7)
+        game->castling.black_short_castling = false;
+    if (game->selected.row == 0 && game->selected.col == 0)
+        game->castling.black_long_castling = false;
+    if (game->selected.row == 7 && game->selected.col == 0)
+        game->castling.white_long_castling = false;
+    cancel_castling(game);
     game->selected = (t_pos){-1, -1};
     game->en_passant = (t_pos){-1, -1};
     game->turn = (game->turn) ? 0 : 1;
     game->moves++;
+}
+
+void cancel_castling (t_game *game) {
+    if (game->board[7][7].type != ROOK && (game->board[7][7].color != C_WHITE))
+        game->castling.white_short_castling = false;
+    if (game->board[7][0].type != ROOK && (game->board[7][0].color != C_WHITE))
+        game->castling.white_long_castling = false;
+    if (game->board[0][7].type != ROOK && (game->board[0][7].color != C_BLACK))
+        game->castling.black_short_castling = false;
+    if (game->board[0][0].type != ROOK && (game->board[0][0].color != C_BLACK))
+        game->castling.black_long_castling = false;
 }
 
 void move_rook(t_game *game) {

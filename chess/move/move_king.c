@@ -18,6 +18,7 @@ static void update_game_info(t_game *game) {
     game->en_passant = (t_pos){-1, -1};
     game->turn = (game->turn) ? 0 : 1;
     game->moves++;
+    cancel_castling(game);
 }
 
 void move_king(t_game *game) {
