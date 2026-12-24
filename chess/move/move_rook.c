@@ -1,6 +1,10 @@
 #include "../all.h"
 
 static void update_game_info(t_game *game) {
+    if (game->selected.row == 7 && !game->selected.col)
+        game->castling.white_long_castling = false;
+    if (game->selected.row == 7 && game->selected.col == 7)
+        game->castling.white_short_castling = false;
     game->board[game->cursor.row][game->cursor.col].color = game->turn;
     game->board[game->cursor.row][game->cursor.col].type = ROOK;
     game->board[game->selected.row][game->selected.col].type = 0;
