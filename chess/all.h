@@ -63,6 +63,7 @@ void    cancel_castling(t_game *game);
 
 /* TESTING FUNCIONS */
 void is_check(t_game *game, t_color color);
+t_pos king_pos(t_game *game, t_color color);
 
 /* PIECES */
 extern const wchar_t *EMPTY[5];

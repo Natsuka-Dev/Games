@@ -1,6 +1,6 @@
 # include "../all.h"
 
-static t_pos king_pos(t_game *game, t_color color) {
+t_pos king_pos(t_game *game, t_color color) {
     t_pos king = {7, 4};
     for (int x = 0; x < 8; x++) {
         for (int y = 0; y < 8; y++) {
@@ -19,7 +19,7 @@ void is_check(t_game *game, t_color color) {
     int check = 0;
     int row = king.row;
     int col = king.col;
-    const int sign[4] = {1, -1, 0, 0};
+    const int sign[4] = {-1, 1, 0, 0};
 
     for (int a = 0; a < 2; a++) {
         for (int b = 0; b < 2; b++) {
@@ -43,6 +43,13 @@ void is_check(t_game *game, t_color color) {
                 check++;
                 break ;
             }
+        }
+    }
+    for (int a = 0; a < 2; a++) { // PAWNS
+        if (row + sign[color] >= 0 && row + sign[color] < 8 && col + sign[a] >= 0 && col + sign[a] < 8 && game->board[row + sign[color]][col + sign[a]].type == PAWN && game->board[row + sign[color]][col + sign[a]].color != color) {
+            game->status = CHECK;
+            check++;
+            break ;
         }
     }
     // PAWN + KNIGHT
