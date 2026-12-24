@@ -16,10 +16,10 @@ void display_bishop_info(t_game *game) {
                 if (game->selected.row + sign[a] * i > 7 || game->selected.row + sign[a] * i < 0 || game->selected.col + sign[b] * i > 7 || game->selected.col + sign[b] * i < 0 || (game->board[game->selected.row + sign[a] * i][game->selected.col + sign[b] * i].type && game->board[game->selected.row + sign[a] * i][game->selected.col + sign[b] * i].color == game->turn))
                     break ;
                 if (!game->board[game->selected.row + sign[a] * i][game->selected.col + sign[b] * i].type)
-                    mvaddnwstr((row + sign[a] * i) * 5 + 2, (col + sign[b] * i) * 13 + 7 + 6, CIRCLE, 1);
+                    mvaddnwstr((row + sign[a] * i) * 5 + 5, (col + sign[b] * i) * 13 + 7 + 6, CIRCLE, 1);
                 else if (game->board[game->selected.row + sign[a] * i][game->selected.col + sign[b] * i].type) {
-                    for (int k = 0; k < 5; k++) // tint the whole square, the piece drawing stays
-                        mvchgat((game->selected.row + sign[a] * i) * 5 + k, (game->selected.col + sign[b] * i) * 13 + 7, 13, A_BOLD, 17 - (((game->selected.row + sign[a] * i) + (game->selected.col + sign[b] * i)) & 1), NULL);
+                    for (int k = 0; k < 5; k++)
+                        mvchgat((game->selected.row + sign[a] * i) * 5 + k + 3, (game->selected.col + sign[b] * i) * 13 + 7, 13, A_BOLD, 17 - (((game->selected.row + sign[a] * i) + (game->selected.col + sign[b] * i)) & 1), NULL);
                     break ;
                 }
             }            

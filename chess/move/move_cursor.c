@@ -21,7 +21,7 @@ void move_cursor(t_game *game, wint_t key) {
         if (game->cursor.row == game->selected.row && game->cursor.col == game->selected.col)
             color += 2;
         attron(COLOR_PAIR(color));
-        mvaddnwstr(pos->row * ROWS + (z / 2) * (ROWS - 1),
+        mvaddnwstr(pos->row * ROWS + (z / 2) * (ROWS - 1) + 3,
                    pos->col * COLS + (z % 2) * (COLS - 1) + 7, CURSOR[z], 1);
         attroff(COLOR_PAIR(color));
     }

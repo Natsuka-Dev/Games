@@ -17,11 +17,11 @@ void game_infos(t_game *game) {
 
 void display_menu(t_game *game) {
     attron(COLOR_PAIR(7));
-    for (int p = 0; p < 40; p++) { /* Digits (left side) */
-        mvaddwstr(p, 0, DIGITS[p]);
+    for (int p = 3; p < 43; p++) { /* Digits (left side) */
+        mvaddwstr(p, 0, DIGITS[p - 3]);
     }
     for (int q = 0; q < 3; q++) { /* Letters (bottom) */
-        mvaddwstr(q + 40, 0, LETTERS[q]);
+        mvaddwstr(q + 43, 0, LETTERS[q]);
     }
     for (int h = 0; h < 3; h++) { /* EPICHESS */
         mvaddwstr(4 + h, 123, TITLE[h]);

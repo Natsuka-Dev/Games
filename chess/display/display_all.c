@@ -10,7 +10,7 @@ void display_pieces(t_game *game) {
     for (int k = 0; k < 8; k++) { /* All of the pieces */
         for (int i = 0; i < 8; i++) {
             for (int z = 0; z < 5; z++) {
-                y = k * 5 + z;
+                y = k * 5 + z + 3;
                 x = i * 13 + 7;
                 int pair = (!(count & 1)) + 1;
                 if (k == game->selected.row && i == game->selected.col)
