@@ -21,7 +21,13 @@ void move_bishop(t_game *game) {
     for (int a = 0; a < 2; a++) {
         for (int b = 0; b < 2; b++) {
             for (int i = 1; i < 8; i++) { // diagonals
-                if (game->selected.row + sign[a] * i <= 7 && game->selected.col + sign[b] * i <= 7 && game->selected.row + sign[a] * i >= 0 && game->selected.col + sign[b] * i >= 0 && game->cursor.col == game->selected.col + sign[b] * i && game->cursor.row == game->selected.row + sign[a] * i && (!(game->board[game->cursor.row][game->cursor.col].type) || (game->board[game->selected.row][game->selected.col].color != game->board[game->cursor.row][game->cursor.col].color))) {
+                t_game copy = *game;
+                if (game->selected.row + sign[a] * i > 7 || game->selected.row + sign[a] * i < 0 || game->selected.col + sign[b] * i > 7 || game->selected.col + sign[b] * i < 0 || (game->board[game->selected.row + sign[a] * i][game->selected.col + sign[b] * i].type && game->board[game->selected.row + sign[a] * i][game->selected.col + sign[b] * i].color == game->turn))
+                    break ;
+                copy.board[row + sign[a] * i][col + sign[b] * i].color = (game->turn == C_WHITE) ? C_WHITE : C_BLACK;
+                copy.board[row + sign[a] * i][col + sign[b] * i].type = ROOK;
+                copy.board[row][col].type = NONE;
+                if (!is_check(&copy, (game->turn == C_WHITE) ? C_WHITE : C_BLACK, (t_pos){-1, -1}) && game->selected.row + sign[a] * i <= 7 && game->selected.col + sign[b] * i <= 7 && game->selected.row + sign[a] * i >= 0 && game->selected.col + sign[b] * i >= 0 && game->cursor.col == game->selected.col + sign[b] * i && game->cursor.row == game->selected.row + sign[a] * i && (!(game->board[game->cursor.row][game->cursor.col].type) || (game->board[game->selected.row][game->selected.col].color != game->board[game->cursor.row][game->cursor.col].color))) {
                     update_game_info(game);
                     break ;
                 }
