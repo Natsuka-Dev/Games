@@ -12,14 +12,18 @@ void display_knight_info(t_game *game) {
         return ;
     attron(COLOR_PAIR(12 + ((row + col) & 1)));
     for (int a = 0; a < 8; a++) {
+        t_game copy = *game;
         if ((game->selected.row + (forward[a] + sign[a])) > 7 || (game->selected.col + forward[7 - a] + sign[7 - a]) > 7 || (game->selected.col + (forward[7 - a] + sign[7 - a])) < 0 || (game->selected.row + forward[a] + sign[a]) < 0 || (game->board[game->selected.row + (forward[a] + sign[a])][(game->selected.col + (forward[7 - a] + sign[7 - a]))].type && game->board[game->selected.row + (forward[a] + sign[a])][(game->selected.col + (forward[7 - a] + sign[7 - a]))].color == game->turn))
             continue ;
-        else if (game->board[game->selected.row + forward[a] + sign[a]][game->selected.col + forward[7 - a] + sign[7 - a]].type && game->board[game->selected.row + forward[a] + sign[a]][game->selected.col + forward[7 - a] + sign[7 - a]].color != game->turn) {
+        copy.board[row + forward[a] + sign[a]][col + forward[7 - a] + sign[7 - a]].color = (game->turn == C_WHITE) ? C_WHITE : C_BLACK;
+        copy.board[row + forward[a] + sign[a]][col + forward[7 - a] + sign[7 - a]].type = ROOK;
+        copy.board[row][col].type = NONE;
+        if (!is_check(&copy, (game->turn == C_WHITE) ? C_WHITE : C_BLACK, (t_pos){-1, -1}) && game->board[game->selected.row + forward[a] + sign[a]][game->selected.col + forward[7 - a] + sign[7 - a]].type && game->board[game->selected.row + forward[a] + sign[a]][game->selected.col + forward[7 - a] + sign[7 - a]].color != game->turn) {
             for (int k = 0; k < 5; k++)
                 mvchgat((game->selected.row + forward[a] + sign[a]) * 5 + k + 3, (game->selected.col + forward[7 - a] + sign[7 - a]) * 13 + 7, 13, A_BOLD, 17 - (((game->selected.row + forward[a] + sign[a]) + (game->selected.col + forward[7 - a] + sign[7 - a])) & 1), NULL);
             continue ;
         }
-        else {
+        else if (!is_check(&copy, (game->turn == C_WHITE) ? C_WHITE : C_BLACK, (t_pos){-1, -1})) {
             mvaddnwstr((row + forward[a] + sign[a]) * 5 + 5, (col + forward[7 - a] + sign[7 - a]) * 13 + 7 + 6, CIRCLE, 1);
             continue ;
         }
