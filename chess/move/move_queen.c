@@ -29,7 +29,7 @@ void move_queen(t_game *game) {
                 copy.board[row][col].type = NONE;
                 if (!is_check(&copy, (game->turn == C_WHITE) ? C_WHITE : C_BLACK, (t_pos){-1, -1}) && game->selected.row + sign[a] * i <= 7 && game->selected.col + sign[b] * i <= 7 && game->selected.row + sign[a] * i >= 0 && game->selected.col + sign[b] * i >= 0 && game->cursor.col == game->selected.col + sign[b] * i && game->cursor.row == game->selected.row + sign[a] * i && (!(game->board[game->cursor.row][game->cursor.col].type) || (game->board[game->selected.row][game->selected.col].color != game->board[game->cursor.row][game->cursor.col].color))) {
                     update_game_info(game);
-                    break ;
+                    return ;
                 }
                 if (game->selected.row + sign[a] * i < 0 || game->selected.col + sign[b] * i < 0 || game->selected.row + sign[a] * i > 7 || game->selected.col + sign[b] * i > 7 || game->board[game->selected.row + sign[a] * i][game->selected.col + sign[b] * i].type)
                     break ;
