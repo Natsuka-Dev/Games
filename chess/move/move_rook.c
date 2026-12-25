@@ -20,13 +20,13 @@ static void update_game_info(t_game *game) {
 }
 
 void cancel_castling (t_game *game) {
-    if (game->board[7][7].type != ROOK && (game->board[7][7].color != C_WHITE))
+    if (game->board[7][7].type != ROOK || (game->board[7][7].color != C_WHITE))
         game->castling.white_short_castling = false;
-    if (game->board[7][0].type != ROOK && (game->board[7][0].color != C_WHITE))
+    if (game->board[7][0].type != ROOK || (game->board[7][0].color != C_WHITE))
         game->castling.white_long_castling = false;
-    if (game->board[0][7].type != ROOK && (game->board[0][7].color != C_BLACK))
+    if (game->board[0][7].type != ROOK || (game->board[0][7].color != C_BLACK))
         game->castling.black_short_castling = false;
-    if (game->board[0][0].type != ROOK && (game->board[0][0].color != C_BLACK))
+    if (game->board[0][0].type != ROOK || (game->board[0][0].color != C_BLACK))
         game->castling.black_long_castling = false;
 }
 
