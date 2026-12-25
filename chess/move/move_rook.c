@@ -120,7 +120,7 @@ void move_rook(t_game *game) {
     }
     for (int i = 1; i < 8; i++) { // going up
         t_game  copy = *game;
-        if (game->selected.row + i < 0)
+        if (game->selected.row - i < 0)
             break ;
         copy.board[row - i][col].color = (game->turn == C_WHITE) ? C_WHITE : C_BLACK;
         copy.board[row - i][col].type = ROOK;
