@@ -60,10 +60,10 @@ void    move_knight(t_game *game);
 void    display_king_info(t_game *game);
 void    move_king(t_game *game);
 void    cancel_castling(t_game *game);
+bool    is_check(t_game *game, t_color color, t_pos pos);
+t_pos   king_pos(t_game *game, t_color color);
 
 /* TESTING FUNCIONS */
-bool is_check(t_game *game, t_color color, t_pos pos);
-t_pos king_pos(t_game *game, t_color color);
 
 /* PIECES */
 extern const wchar_t *EMPTY[5];

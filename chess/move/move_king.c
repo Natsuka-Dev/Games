@@ -25,7 +25,7 @@ static void castling(t_game *game) { // more verifications necessary
     if (game->status != ONGOING)
         return ;
     if (!game->cursor.row) { // C_BLACK
-        if (!is_check(game, game->turn, (t_pos){0, 4}) && !is_check(game, game->turn, (t_pos){0, 3}) && !is_check(game, game->turn, (t_pos){0, 2}) && game->castling.black_long_castling && game->cursor.col == 2) {
+        if (!is_check(game, game->turn, (t_pos){0, 4}) && !is_check(game, game->turn, (t_pos){0, 3}) && !is_check(game, game->turn, (t_pos){0, 2}) && !game->board[0][3].type && !game->board[0][2].type && !game->board[0][1].type && game->castling.black_long_castling && game->cursor.col == 2) {
             game->castling.black_long_castling = false;
             game->castling.black_short_castling = false;
             game->board[game->cursor.row][game->cursor.col].type = KING;
@@ -38,7 +38,7 @@ static void castling(t_game *game) { // more verifications necessary
             game->moves++;
             return ;
         }
-        if (!is_check(game, game->turn, (t_pos){0, 6}) && !is_check(game, game->turn, (t_pos){0, 5}) && !is_check(game, game->turn, (t_pos){0, 4}) && game->castling.black_short_castling && game->cursor.col == 6) {
+        if (!is_check(game, game->turn, (t_pos){0, 6}) && !is_check(game, game->turn, (t_pos){0, 5}) && !is_check(game, game->turn, (t_pos){0, 4}) && !game->board[0][5].type && !game->board[0][6].type && game->castling.black_short_castling && game->cursor.col == 6) {
             game->castling.black_short_castling = false;
             game->castling.black_long_castling = false;
             game->board[game->cursor.row][game->cursor.col].type = KING;
@@ -53,7 +53,7 @@ static void castling(t_game *game) { // more verifications necessary
         }
     }
     if (game->cursor.row == 7) { // C_WHITE
-        if (!is_check(game, game->turn, (t_pos){7, 4}) && !is_check(game, game->turn, (t_pos){7, 3}) && !is_check(game, game->turn, (t_pos){7, 2}) && game->castling.white_long_castling && game->cursor.col == 2) {
+        if (!is_check(game, game->turn, (t_pos){7, 4}) && !is_check(game, game->turn, (t_pos){7, 3}) && !is_check(game, game->turn, (t_pos){7, 2}) && !game->board[7][3].type && !game->board[7][2].type && !game->board[7][1].type &&game->castling.white_long_castling && game->cursor.col == 2) {
             game->castling.white_long_castling = false;
             game->castling.white_short_castling = false;
             game->board[game->cursor.row][game->cursor.col].type = KING;
@@ -66,7 +66,7 @@ static void castling(t_game *game) { // more verifications necessary
             game->moves++;
             return ;
         }
-        if (!is_check(game, game->turn, (t_pos){7, 6}) && !is_check(game, game->turn, (t_pos){7, 5}) && !is_check(game, game->turn, (t_pos){7, 4}) && game->castling.white_short_castling && game->cursor.col == 6) {
+        if (!is_check(game, game->turn, (t_pos){7, 6}) && !is_check(game, game->turn, (t_pos){7, 5}) && !is_check(game, game->turn, (t_pos){7, 4}) && !game->board[7][5].type && !game->board[7][6].type && game->castling.white_short_castling && game->cursor.col == 6) {
             game->castling.white_long_castling = false;
             game->castling.white_short_castling = false;
             game->board[game->cursor.row][game->cursor.col].type = KING;
