@@ -44,7 +44,7 @@ static void move_rook_info_under_check(t_game *game) {
         copy.board[row][col].type = NONE;
         if (!is_check(&copy, (game->turn == C_WHITE) ? C_WHITE : C_BLACK, king) && (!game->board[game->selected.row + i][game->selected.col].type || (game->board[game->selected.row + i][game->selected.col].type && game->board[game->selected.row + i][game->selected.col].color != game->turn)) && game->cursor.row == game->selected.row + i && game->cursor.col == game->selected.col) {
             update_game_info(game);
-            break ;
+            return ;
         }
         if (game->board[game->selected.row + i][game->selected.col].type)
             break ;
@@ -58,7 +58,7 @@ static void move_rook_info_under_check(t_game *game) {
         copy.board[row][col].type = NONE;
         if (!is_check(&copy, (game->turn == C_WHITE) ? C_WHITE : C_BLACK, king) && (!game->board[game->selected.row - i][game->selected.col].type || (game->board[game->selected.row - i][game->selected.col].type && game->board[game->selected.row - i][game->selected.col].color != game->turn)) && game->cursor.row == game->selected.row - i && game->cursor.col == game->selected.col) {
             update_game_info(game);
-            break ;
+            return ;
         }
         if (game->board[game->selected.row - i][game->selected.col].type)
             break ;
@@ -70,9 +70,9 @@ static void move_rook_info_under_check(t_game *game) {
         copy.board[row][col + i].color = (game->turn == C_WHITE) ? C_WHITE : C_BLACK;
         copy.board[row][col + i].type = ROOK;
         copy.board[row][col].type = NONE;
-        if (!is_check(&copy, (game->turn == C_WHITE) ? C_WHITE : C_BLACK, king) && (!game->board[game->selected.row][game->selected.col + i].type || (game->board[game->selected.row][game->selected.col + i].type && game->board[game->selected.row][game->selected.col + i].color != game->turn)) && game->cursor.row == game->selected.row && game->cursor.col + i == game->selected.col) {
+        if (!is_check(&copy, (game->turn == C_WHITE) ? C_WHITE : C_BLACK, king) && (!game->board[game->selected.row][game->selected.col + i].type || (game->board[game->selected.row][game->selected.col + i].type && game->board[game->selected.row][game->selected.col + i].color != game->turn)) && game->cursor.row == game->selected.row && game->cursor.col == game->selected.col + i) {
             update_game_info(game);
-            break ;
+            return ;
         }
         if (game->board[game->selected.row][game->selected.col + i].type)
             break ;
@@ -84,9 +84,9 @@ static void move_rook_info_under_check(t_game *game) {
         copy.board[row][col - i].color = (game->turn == C_WHITE) ? C_WHITE : C_BLACK;
         copy.board[row][col - i].type = ROOK;
         copy.board[row][col].type = NONE;
-        if (!is_check(&copy, (game->turn == C_WHITE) ? C_WHITE : C_BLACK, king) && (!game->board[game->selected.row][game->selected.col - i].type || (game->board[game->selected.row][game->selected.col - i].type && game->board[game->selected.row][game->selected.col - i].color != game->turn)) && game->cursor.row == game->selected.row && game->cursor.col - i == game->selected.col) {
+        if (!is_check(&copy, (game->turn == C_WHITE) ? C_WHITE : C_BLACK, king) && (!game->board[game->selected.row][game->selected.col - i].type || (game->board[game->selected.row][game->selected.col - i].type && game->board[game->selected.row][game->selected.col - i].color != game->turn)) && game->cursor.row == game->selected.row && game->cursor.col == game->selected.col - i) {
             update_game_info(game);
-            break ;
+            return ;
         }
         if (game->board[game->selected.row][game->selected.col - i].type)
             break ;

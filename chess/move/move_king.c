@@ -29,8 +29,10 @@ static void castling(t_game *game) { // more verifications necessary
             game->castling.black_long_castling = false;
             game->castling.black_short_castling = false;
             game->board[game->cursor.row][game->cursor.col].type = KING;
+            game->board[game->cursor.row][game->cursor.col].color = (game->turn == C_WHITE) ? C_WHITE : C_BLACK;
             game->board[game->selected.row][game->selected.col].type = 0;
             game->board[game->cursor.row][game->cursor.col + 1].type = ROOK;
+            game->board[game->cursor.row][game->cursor.col + 1].color = (game->turn == C_WHITE) ? C_WHITE : C_BLACK;
             game->board[0][0].type = 0;
             game->selected = (t_pos){-1, -1};
             game->en_passant = (t_pos){-1, -1};
@@ -42,8 +44,10 @@ static void castling(t_game *game) { // more verifications necessary
             game->castling.black_short_castling = false;
             game->castling.black_long_castling = false;
             game->board[game->cursor.row][game->cursor.col].type = KING;
+            game->board[game->cursor.row][game->cursor.col].color = (game->turn == C_WHITE) ? C_WHITE : C_BLACK;
             game->board[game->selected.row][game->selected.col].type = 0;
             game->board[game->cursor.row][game->cursor.col - 1].type = ROOK;
+            game->board[game->cursor.row][game->cursor.col - 1].color = (game->turn == C_WHITE) ? C_WHITE : C_BLACK;
             game->board[0][7].type = 0;
             game->selected = (t_pos){-1, -1};
             game->en_passant = (t_pos){-1, -1};
@@ -57,8 +61,10 @@ static void castling(t_game *game) { // more verifications necessary
             game->castling.white_long_castling = false;
             game->castling.white_short_castling = false;
             game->board[game->cursor.row][game->cursor.col].type = KING;
+            game->board[game->cursor.row][game->cursor.col].color = (game->turn == C_WHITE) ? C_WHITE : C_BLACK;
             game->board[game->selected.row][game->selected.col].type = 0;
             game->board[game->cursor.row][game->cursor.col + 1].type = ROOK;
+            game->board[game->cursor.row][game->cursor.col + 1].color = (game->turn == C_WHITE) ? C_WHITE : C_BLACK;
             game->board[7][0].type = 0;
             game->selected = (t_pos){-1, -1};
             game->en_passant = (t_pos){-1, -1};
@@ -70,8 +76,10 @@ static void castling(t_game *game) { // more verifications necessary
             game->castling.white_long_castling = false;
             game->castling.white_short_castling = false;
             game->board[game->cursor.row][game->cursor.col].type = KING;
+            game->board[game->cursor.row][game->cursor.col].color = (game->turn == C_WHITE) ? C_WHITE : C_BLACK;
             game->board[game->selected.row][game->selected.col].type = 0;
             game->board[game->cursor.row][game->cursor.col - 1].type = ROOK;
+            game->board[game->cursor.row][game->cursor.col - 1].color = (game->turn == C_WHITE) ? C_WHITE : C_BLACK;
             game->board[7][7].type = 0;
             game->selected = (t_pos){-1, -1};
             game->en_passant = (t_pos){-1, -1};
