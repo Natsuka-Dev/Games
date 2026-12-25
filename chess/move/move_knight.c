@@ -24,7 +24,7 @@ void move_knight(t_game *game) {
         if ((game->selected.row + (forward[a] + sign[a])) > 7 || (game->selected.col + forward[7 - a] + sign[7 - a]) > 7 || (game->selected.col + (forward[7 - a] + sign[7 - a])) < 0 || (game->selected.row + forward[a] + sign[a]) < 0 || (game->board[game->selected.row + (forward[a] + sign[a])][(game->selected.col + (forward[7 - a] + sign[7 - a]))].type && game->board[game->selected.row + (forward[a] + sign[a])][(game->selected.col + (forward[7 - a] + sign[7 - a]))].color == game->turn))
             continue ;
         copy.board[row + forward[a] + sign[a]][col + forward[7 - a] + sign[7 - a]].color = (game->turn == C_WHITE) ? C_WHITE : C_BLACK;
-        copy.board[row + forward[a] + sign[a]][col + forward[7 - a] + sign[7 - a]].type = ROOK;
+        copy.board[row + forward[a] + sign[a]][col + forward[7 - a] + sign[7 - a]].type = KNIGHT;
         copy.board[row][col].type = NONE;
         if (!is_check(&copy, (game->turn == C_WHITE) ? C_WHITE : C_BLACK, (t_pos){-1, -1}) && game->cursor.row == game->selected.row + forward[a] + sign[a] && game->cursor.col == game->selected.col + forward[7 - a] + sign[7 - a] && (!game->board[game->cursor.row][game->cursor.col].type || game->board[game->cursor.row][game->cursor.col].color != game->turn)) {
             update_game_info(game);

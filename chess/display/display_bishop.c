@@ -17,7 +17,7 @@ void display_bishop_info(t_game *game) {
                 if (game->selected.row + sign[a] * i > 7 || game->selected.row + sign[a] * i < 0 || game->selected.col + sign[b] * i > 7 || game->selected.col + sign[b] * i < 0 || (game->board[game->selected.row + sign[a] * i][game->selected.col + sign[b] * i].type && game->board[game->selected.row + sign[a] * i][game->selected.col + sign[b] * i].color == game->turn))
                     break ;
                 copy.board[row + sign[a] * i][col + sign[b] * i].color = (game->turn == C_WHITE) ? C_WHITE : C_BLACK;
-                copy.board[row + sign[a] * i][col + sign[b] * i].type = ROOK;
+                copy.board[row + sign[a] * i][col + sign[b] * i].type = BISHOP;
                 copy.board[row][col].type = NONE;
                 if (!is_check(&copy, (game->turn == C_WHITE) ? C_WHITE : C_BLACK, (t_pos){-1, -1}) && !game->board[game->selected.row + sign[a] * i][game->selected.col + sign[b] * i].type)
                     mvaddnwstr((row + sign[a] * i) * 5 + 5, (col + sign[b] * i) * 13 + 7 + 6, CIRCLE, 1);

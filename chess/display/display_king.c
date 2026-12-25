@@ -52,7 +52,7 @@ void display_king_info(t_game *game) {
     attron(COLOR_PAIR(12 + ((row + col) & 1)));
     t_game  copy = *game;
     copy.board[row + 1][col].color = (game->turn == C_WHITE) ? C_WHITE : C_BLACK;
-    copy.board[row + 1][col].type = ROOK;
+    copy.board[row + 1][col].type = KING;
     copy.board[row][col].type = NONE;
     if (game->selected.row + 1 < 8 && !next_to_king(ennemy_king, row + 1, col)) {
         if (!game->board[game->selected.row + 1][game->selected.col].type && !is_check(&copy, (game->turn == C_WHITE) ? C_WHITE : C_BLACK, (t_pos){game->selected.row + 1, game->selected.col}))
@@ -64,7 +64,7 @@ void display_king_info(t_game *game) {
         }
     }
     copy.board[row - 1][col].color = (game->turn == C_WHITE) ? C_WHITE : C_BLACK;
-    copy.board[row - 1][col].type = ROOK;
+    copy.board[row - 1][col].type = KING;
     copy.board[row + 1][col].type = NONE;
     if (game->selected.row - 1 >= 0 && !next_to_king(ennemy_king, row - 1, col)) {
         if (!game->board[game->selected.row - 1][game->selected.col].type && !is_check(&copy, (game->turn == C_WHITE) ? C_WHITE : C_BLACK, (t_pos){game->selected.row - 1, game->selected.col}))
@@ -76,7 +76,7 @@ void display_king_info(t_game *game) {
         }
     }
     copy.board[row][col + 1].color = (game->turn == C_WHITE) ? C_WHITE : C_BLACK;
-    copy.board[row][col + 1].type = ROOK;
+    copy.board[row][col + 1].type = KING;
     copy.board[row - 1][col].type = NONE;
     if (game->selected.col + 1 < 8 && !next_to_king(ennemy_king, row, col + 1)) {
         if (!game->board[game->selected.row][game->selected.col + 1].type && !is_check(&copy, (game->turn == C_WHITE) ? C_WHITE : C_BLACK, (t_pos){game->selected.row, game->selected.col + 1}))
@@ -88,7 +88,7 @@ void display_king_info(t_game *game) {
         }
     }
     copy.board[row][col - 1].color = (game->turn == C_WHITE) ? C_WHITE : C_BLACK;
-    copy.board[row][col - 1].type = ROOK;
+    copy.board[row][col - 1].type = KING;
     copy.board[row][col + 1].type = NONE;
     if (game->selected.col - 1 >= 0 && !next_to_king(ennemy_king, row, col - 1)) {
         if (!game->board[game->selected.row][game->selected.col - 1].type && !is_check(&copy, (game->turn == C_WHITE) ? C_WHITE : C_BLACK, (t_pos){game->selected.row, game->selected.col - 1}))
@@ -102,7 +102,7 @@ void display_king_info(t_game *game) {
     attron(COLOR_PAIR(12 + ((row + col) & 1)));
     attron(COLOR_PAIR(12 + !((row + col) & 1)));
     copy.board[row + 1][col + 1].color = (game->turn == C_WHITE) ? C_WHITE : C_BLACK;
-    copy.board[row + 1][col + 1].type = ROOK;
+    copy.board[row + 1][col + 1].type = KING;
     copy.board[row][col - 1].type = NONE;
     if (game->selected.row + 1 < 8 && game->selected.col + 1 < 8 && !next_to_king(ennemy_king, row + 1, col + 1)) {
         if (!game->board[game->selected.row + 1][game->selected.col + 1].type && !is_check(&copy, (game->turn == C_WHITE) ? C_WHITE : C_BLACK, (t_pos){game->selected.row + 1, game->selected.col + 1}))
@@ -114,7 +114,7 @@ void display_king_info(t_game *game) {
         }
     }
     copy.board[row - 1][col - 1].color = (game->turn == C_WHITE) ? C_WHITE : C_BLACK;
-    copy.board[row - 1][col - 1].type = ROOK;
+    copy.board[row - 1][col - 1].type = KING;
     copy.board[row + 1][col + 1].type = NONE;
     if (game->selected.row - 1 >= 0 && game->selected.col - 1 >= 0 && !next_to_king(ennemy_king, row - 1, col - 1)) {
         if (!game->board[game->selected.row - 1][game->selected.col - 1].type && !is_check(&copy, (game->turn == C_WHITE) ? C_WHITE : C_BLACK, (t_pos){game->selected.row - 1, game->selected.col - 1}))
@@ -126,7 +126,7 @@ void display_king_info(t_game *game) {
         }
     }
     copy.board[row + 1][col - 1].color = (game->turn == C_WHITE) ? C_WHITE : C_BLACK;
-    copy.board[row + 1][col - 1].type = ROOK;
+    copy.board[row + 1][col - 1].type = KING;
     copy.board[row - 1][col - 1].type = NONE;
     if (game->selected.row + 1 < 8 && game->selected.col - 1 >= 0 && !next_to_king(ennemy_king, row + 1, col - 1)) {
         if (!game->board[game->selected.row + 1][game->selected.col - 1].type && !is_check(&copy, (game->turn == C_WHITE) ? C_WHITE : C_BLACK, (t_pos){game->selected.row + 1, game->selected.col - 1}))
@@ -138,7 +138,7 @@ void display_king_info(t_game *game) {
         }
     }
     copy.board[row - 1][col + 1].color = (game->turn == C_WHITE) ? C_WHITE : C_BLACK;
-    copy.board[row - 1][col + 1].type = ROOK;
+    copy.board[row - 1][col + 1].type = KING;
     copy.board[row + 1][col - 1].type = NONE;
     if (game->selected.row - 1 >= 0 && game->selected.col + 1 < 8 && !next_to_king(ennemy_king, row - 1, col + 1)) {
         if (!game->board[game->selected.row - 1][game->selected.col + 1].type && !is_check(&copy, (game->turn == C_WHITE) ? C_WHITE : C_BLACK, (t_pos){game->selected.row - 1, game->selected.col + 1}))
