@@ -94,40 +94,65 @@ void move_king(t_game *game) {
     int row = game->selected.row;
     int col = game->selected.col;
     t_pos ennemy_king = king_pos(game, (game->turn) == 0 ? 1 : 0);
+    t_game  copy = *game;
 
     if (game->cursor.col - ennemy_king.col > -2 && game->cursor.col - ennemy_king.col < 2 && game->cursor.row - ennemy_king.row > -2 && game->cursor.row - ennemy_king.row < 2) // impossible to move a king next to another one
-    return ;
+        return ;
     if (row < 0 || col < 0 || !(game->board[row][col].type == KING)) // nothing selected
-    return ;
-    if (!is_check(game, (game->turn == C_WHITE) ? C_WHITE : C_BLACK, (t_pos){row + 1, col}) && game->selected.row + 1 < 8 && game->selected.row + 1 == game->cursor.row && game->selected.col == game->cursor.col && (!game->board[game->cursor.row][game->cursor.col].type || game->board[row + 1][col].color != game->turn)) {
+        return ;
+    copy.board[row + 1][col].color = (game->turn == C_WHITE) ? C_WHITE : C_BLACK;
+    copy.board[row + 1][col].type = ROOK;
+    copy.board[row][col].type = NONE;
+    if (!is_check(&copy, (game->turn == C_WHITE) ? C_WHITE : C_BLACK, (t_pos){row + 1, col}) && game->selected.row + 1 < 8 && game->selected.row + 1 == game->cursor.row && game->selected.col == game->cursor.col && (!game->board[game->cursor.row][game->cursor.col].type || game->board[row + 1][col].color != game->turn)) {
         update_game_info(game);
         return ;
     }
-    if (!is_check(game, (game->turn == C_WHITE) ? C_WHITE : C_BLACK, (t_pos){row - 1, col}) && game->selected.row - 1 >= 0 && game->selected.row - 1 == game->cursor.row && game->selected.col == game->cursor.col && (!game->board[game->cursor.row][game->cursor.col].type || game->board[row - 1][col].color != game->turn)) {
+    copy.board[row - 1][col].color = (game->turn == C_WHITE) ? C_WHITE : C_BLACK;
+    copy.board[row - 1][col].type = ROOK;
+    copy.board[row + 1][col].type = NONE;
+    if (!is_check(&copy, (game->turn == C_WHITE) ? C_WHITE : C_BLACK, (t_pos){row - 1, col}) && game->selected.row - 1 >= 0 && game->selected.row - 1 == game->cursor.row && game->selected.col == game->cursor.col && (!game->board[game->cursor.row][game->cursor.col].type || game->board[row - 1][col].color != game->turn)) {
         update_game_info(game);
         return ;
     }
-    if (!is_check(game, (game->turn == C_WHITE) ? C_WHITE : C_BLACK, (t_pos){row, col + 1}) && game->selected.col + 1 < 8 && game->selected.col + 1 == game->cursor.col && game->selected.row == game->cursor.row && (!game->board[game->cursor.row][game->cursor.col].type || game->board[row][col + 1].color != game->turn)) {
+    copy.board[row][col + 1].color = (game->turn == C_WHITE) ? C_WHITE : C_BLACK;
+    copy.board[row][col + 1].type = ROOK;
+    copy.board[row - 1][col].type = NONE;
+    if (!is_check(&copy, (game->turn == C_WHITE) ? C_WHITE : C_BLACK, (t_pos){row, col + 1}) && game->selected.col + 1 < 8 && game->selected.col + 1 == game->cursor.col && game->selected.row == game->cursor.row && (!game->board[game->cursor.row][game->cursor.col].type || game->board[row][col + 1].color != game->turn)) {
         update_game_info(game);
         return ;
     }
-    if (!is_check(game, (game->turn == C_WHITE) ? C_WHITE : C_BLACK, (t_pos){row, col - 1}) && game->selected.col - 1 >= 0 && game->selected.col - 1 == game->cursor.col && game->selected.row == game->cursor.row && (!game->board[game->cursor.row][game->cursor.col].type || game->board[row][col - 1].color != game->turn)) {
+    copy.board[row][col - 1].color = (game->turn == C_WHITE) ? C_WHITE : C_BLACK;
+    copy.board[row][col - 1].type = ROOK;
+    copy.board[row][col + 1].type = NONE;
+    if (!is_check(&copy, (game->turn == C_WHITE) ? C_WHITE : C_BLACK, (t_pos){row, col - 1}) && game->selected.col - 1 >= 0 && game->selected.col - 1 == game->cursor.col && game->selected.row == game->cursor.row && (!game->board[game->cursor.row][game->cursor.col].type || game->board[row][col - 1].color != game->turn)) {
         update_game_info(game);
         return ;
     }
-    if (!is_check(game, (game->turn == C_WHITE) ? C_WHITE : C_BLACK, (t_pos){row + 1, col + 1}) && game->selected.row + 1 < 8 && game->selected.col + 1 < 8 && game->selected.row + 1 == game->cursor.row && game->selected.col + 1 == game->cursor.col && (!game->board[game->cursor.row][game->cursor.col].type || game->board[row + 1][col + 1].color != game->turn)) {
+    copy.board[row + 1][col + 1].color = (game->turn == C_WHITE) ? C_WHITE : C_BLACK;
+    copy.board[row + 1][col + 1].type = ROOK;
+    copy.board[row][col - 1].type = NONE;
+    if (!is_check(&copy, (game->turn == C_WHITE) ? C_WHITE : C_BLACK, (t_pos){row + 1, col + 1}) && game->selected.row + 1 < 8 && game->selected.col + 1 < 8 && game->selected.row + 1 == game->cursor.row && game->selected.col + 1 == game->cursor.col && (!game->board[game->cursor.row][game->cursor.col].type || game->board[row + 1][col + 1].color != game->turn)) {
         update_game_info(game);
         return ;
     }
-    if (!is_check(game, (game->turn == C_WHITE) ? C_WHITE : C_BLACK, (t_pos){row - 1, col - 1}) && game->selected.row - 1 >= 0 && game->selected.col - 1 >= 0 && game->selected.row - 1 == game->cursor.row && game->selected.col - 1 == game->cursor.col && (!game->board[game->cursor.row][game->cursor.col].type || game->board[row - 1][col - 1].color != game->turn)) {
+    copy.board[row - 1][col - 1].color = (game->turn == C_WHITE) ? C_WHITE : C_BLACK;
+    copy.board[row - 1][col - 1].type = ROOK;
+    copy.board[row + 1][col + 1].type = NONE;
+    if (!is_check(&copy, (game->turn == C_WHITE) ? C_WHITE : C_BLACK, (t_pos){row - 1, col - 1}) && game->selected.row - 1 >= 0 && game->selected.col - 1 >= 0 && game->selected.row - 1 == game->cursor.row && game->selected.col - 1 == game->cursor.col && (!game->board[game->cursor.row][game->cursor.col].type || game->board[row - 1][col - 1].color != game->turn)) {
         update_game_info(game);
         return ;
     }
-    if (!is_check(game, (game->turn == C_WHITE) ? C_WHITE : C_BLACK, (t_pos){row - 1, col + 1}) && game->selected.row - 1 >= 0 && game->selected.col + 1 < 8 && game->selected.row - 1 == game->cursor.row && game->selected.col + 1 == game->cursor.col && (!game->board[game->cursor.row][game->cursor.col].type || game->board[row - 1][col + 1].color != game->turn)) {
+    copy.board[row - 1][col + 1].color = (game->turn == C_WHITE) ? C_WHITE : C_BLACK;
+    copy.board[row - 1][col + 1].type = ROOK;
+    copy.board[row - 1][col - 1].type = NONE;
+    if (!is_check(&copy, (game->turn == C_WHITE) ? C_WHITE : C_BLACK, (t_pos){row - 1, col + 1}) && game->selected.row - 1 >= 0 && game->selected.col + 1 < 8 && game->selected.row - 1 == game->cursor.row && game->selected.col + 1 == game->cursor.col && (!game->board[game->cursor.row][game->cursor.col].type || game->board[row - 1][col + 1].color != game->turn)) {
         update_game_info(game);
         return ;
     }
-    if (!is_check(game, (game->turn == C_WHITE) ? C_WHITE : C_BLACK, (t_pos){row + 1, col - 1}) && game->selected.row + 1 < 8 && game->selected.col - 1 >= 0 && game->selected.row + 1 == game->cursor.row && game->selected.col - 1 == game->cursor.col && (!game->board[game->cursor.row][game->cursor.col].type || game->board[row + 1][col - 1].color != game->turn)) {
+    copy.board[row + 1][col - 1].color = (game->turn == C_WHITE) ? C_WHITE : C_BLACK;
+    copy.board[row + 1][col - 1].type = ROOK;
+    copy.board[row + 1][col - 1].type = NONE;
+    if (!is_check(&copy, (game->turn == C_WHITE) ? C_WHITE : C_BLACK, (t_pos){row + 1, col - 1}) && game->selected.row + 1 < 8 && game->selected.col - 1 >= 0 && game->selected.row + 1 == game->cursor.row && game->selected.col - 1 == game->cursor.col && (!game->board[game->cursor.row][game->cursor.col].type || game->board[row + 1][col - 1].color != game->turn)) {
         update_game_info(game);
         return ;
     }

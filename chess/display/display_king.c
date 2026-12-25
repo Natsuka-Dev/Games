@@ -48,7 +48,7 @@ void display_king_info(t_game *game) {
     int col = game->selected.col;
     t_pos ennemy_king = king_pos(game, (game->turn) == 0 ? 1 : 0);
     if (row < 0 || col < 0 || !(game->board[row][col].type == KING)) // nothing selected
-    return ;
+        return ;
     attron(COLOR_PAIR(12 + ((row + col) & 1)));
     t_game  copy = *game;
     copy.board[row + 1][col].color = (game->turn == C_WHITE) ? C_WHITE : C_BLACK;
