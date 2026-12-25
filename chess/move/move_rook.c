@@ -30,12 +30,79 @@ void cancel_castling (t_game *game) {
         game->castling.black_long_castling = false;
 }
 
+static void move_rook_info_under_check(t_game *game) {
+    int     row = game->selected.row;
+    int     col = game->selected.col;
+    t_pos   king = king_pos(game, (game->turn == C_WHITE) ? C_WHITE : C_BLACK);
+
+    for (int i = 1; i < 8; i++) { // going down
+        t_game  copy = *game;
+        if (row + i > 7)
+            break ;
+        copy.board[row + i][col].color = (game->turn == C_WHITE) ? C_WHITE : C_BLACK;
+        copy.board[row + i][col].type = ROOK;
+        copy.board[row][col].type = NONE;
+        if (!is_check(&copy, (game->turn == C_WHITE) ? C_WHITE : C_BLACK, king) && (!game->board[game->selected.row + i][game->selected.col].type || (game->board[game->selected.row + i][game->selected.col].type && game->board[game->selected.row + i][game->selected.col].color != game->turn)) && game->cursor.row == game->selected.row + i && game->cursor.col == game->selected.col) {
+            update_game_info(game);
+            break ;
+        }
+        if (game->board[game->selected.row + i][game->selected.col].type)
+            break ;
+    }
+    for (int i = 1; i < 8; i++) { // going up
+        t_game  copy = *game;
+        if (row - i < 0)
+            break ;
+        copy.board[row - i][col].color = (game->turn == C_WHITE) ? C_WHITE : C_BLACK;
+        copy.board[row - i][col].type = ROOK;
+        copy.board[row][col].type = NONE;
+        if (!is_check(&copy, (game->turn == C_WHITE) ? C_WHITE : C_BLACK, king) && (!game->board[game->selected.row - i][game->selected.col].type || (game->board[game->selected.row - i][game->selected.col].type && game->board[game->selected.row - i][game->selected.col].color != game->turn)) && game->cursor.row == game->selected.row - i && game->cursor.col == game->selected.col) {
+            update_game_info(game);
+            break ;
+        }
+        if (game->board[game->selected.row - i][game->selected.col].type)
+            break ;
+    }
+    for (int i = 1; i < 8; i++) { // going right
+        t_game  copy = *game;
+        if (col + i > 7)
+            break ;
+        copy.board[row][col + i].color = (game->turn == C_WHITE) ? C_WHITE : C_BLACK;
+        copy.board[row][col + i].type = ROOK;
+        copy.board[row][col].type = NONE;
+        if (!is_check(&copy, (game->turn == C_WHITE) ? C_WHITE : C_BLACK, king) && (!game->board[game->selected.row][game->selected.col + i].type || (game->board[game->selected.row][game->selected.col + i].type && game->board[game->selected.row][game->selected.col + i].color != game->turn)) && game->cursor.row == game->selected.row && game->cursor.col + i == game->selected.col) {
+            update_game_info(game);
+            break ;
+        }
+        if (game->board[game->selected.row][game->selected.col + i].type)
+            break ;
+    }
+    for (int i = 1; i < 8; i++) { // going left
+        t_game  copy = *game;
+        if (col - i < 0)
+            break ;
+        copy.board[row][col - i].color = (game->turn == C_WHITE) ? C_WHITE : C_BLACK;
+        copy.board[row][col - i].type = ROOK;
+        copy.board[row][col].type = NONE;
+        if (!is_check(&copy, (game->turn == C_WHITE) ? C_WHITE : C_BLACK, king) && (!game->board[game->selected.row][game->selected.col - i].type || (game->board[game->selected.row][game->selected.col - i].type && game->board[game->selected.row][game->selected.col - i].color != game->turn)) && game->cursor.row == game->selected.row && game->cursor.col - i == game->selected.col) {
+            update_game_info(game);
+            break ;
+        }
+        if (game->board[game->selected.row][game->selected.col - i].type)
+            break ;
+    }
+}
+
 void move_rook(t_game *game) {
     int row = game->selected.row;
     int col = game->selected.col;
 
     if (row < 0 || col < 0 || !(game->board[row][col].type == ROOK)) // nothing selected
-    return ;
+        return ;
+    if (game->status == CHECK) {
+        move_rook_info_under_check(game);
+        return ;
+    }
     for (int i = 1; i < 8; i++) { // going down
         if (game->selected.row + i <= 7 && game->cursor.col == game->selected.col && game->cursor.row == game->selected.row + i && (!(game->board[game->cursor.row][game->cursor.col].type) || (game->board[game->selected.row][game->selected.col].color != game->board[game->cursor.row][game->cursor.col].color))) {
             update_game_info(game);
