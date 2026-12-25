@@ -22,8 +22,8 @@ void display_bishop_info(t_game *game) {
                         mvchgat((game->selected.row + sign[a] * i) * 5 + k + 3, (game->selected.col + sign[b] * i) * 13 + 7, 13, A_BOLD, 17 - (((game->selected.row + sign[a] * i) + (game->selected.col + sign[b] * i)) & 1), NULL);
                     break ;
                 }
-            }            
+            }
         }
     }
     attroff(COLOR_PAIR(12 + !((row + col) & 1)));
-    }
+}
