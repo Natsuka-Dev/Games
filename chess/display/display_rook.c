@@ -89,6 +89,7 @@ void display_rook_info(t_game *game) {
     int     row = game->selected.row;
     int     col = game->selected.col;
     t_pos   king = king_pos(game, (game->turn == C_WHITE) ? C_WHITE : C_BLACK);
+
     if (row < 0 || col < 0 || !(game->board[row][col].type == ROOK)) // nothing selected
         return ;
     if (game->status == CHECK) {
