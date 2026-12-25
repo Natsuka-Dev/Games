@@ -91,9 +91,9 @@ static void castling(t_game *game) { // more verifications necessary
 }
 
 void move_king(t_game *game) {
-    int row = game->selected.row;
-    int col = game->selected.col;
-    t_pos ennemy_king = king_pos(game, (game->turn) == 0 ? 1 : 0);
+    int     row = game->selected.row;
+    int     col = game->selected.col;
+    t_pos   ennemy_king = king_pos(game, (game->turn) == 0 ? 1 : 0);
     t_game  copy = *game;
 
     if (game->cursor.col - ennemy_king.col > -2 && game->cursor.col - ennemy_king.col < 2 && game->cursor.row - ennemy_king.row > -2 && game->cursor.row - ennemy_king.row < 2) // impossible to move a king next to another one
