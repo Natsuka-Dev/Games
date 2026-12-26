@@ -8,21 +8,23 @@ void display_pawn_circles(t_game *game) { // pion
     int color = (game->board[row][col].color == C_WHITE) ? -1 : 1;
     t_game  copy = *game;
 
+    if (row + color > 6 && row + color < 0)
+        return ;
     copy.board[row + color][col].color = (game->turn == C_WHITE) ? C_WHITE : C_BLACK;
     copy.board[row + color][col].type = PAWN;
     copy.board[row][col].type = NONE;
-    if (row + color < 8 && row + color >= 0 && !is_check(&copy, (game->turn == C_WHITE) ? C_WHITE : C_BLACK, (t_pos){-1, -1}) && !(game->board[row + 1 - ((game->turn == C_BLACK) ? 0 : 2)][col].type)) { // is the next box free
+    if (!is_check(&copy, (game->turn == C_WHITE) ? C_WHITE : C_BLACK, (t_pos){-1, -1}) && !(game->board[row + 1 - ((game->turn == C_BLACK) ? 0 : 2)][col].type)) { // is the next box free
         attron(COLOR_PAIR(12 + ((row + col) & 1)));
         mvaddnwstr((row + color) * 5 + 5, col * 13 + 7 + 6, CIRCLE, 1);
         attroff(COLOR_PAIR(12 + ((row + col) & 1)));
-        copy.board[row + (2 * color)][col].color = (game->turn == C_WHITE) ? C_WHITE : C_BLACK;
-        copy.board[row + (2 * color)][col].type = PAWN;
-        copy.board[row + color][col].type = NONE;
-        if (!is_check(&copy, (game->turn == C_WHITE) ? C_WHITE : C_BLACK, (t_pos){-1, -1}) && (game->selected.row == (6 - ((color == 1) ? 5 : 0))) && !(game->board[row + 2 - ((color == 1) ? 0 : 4)][col].type)) { // Did the pawn move + is the box2 free
-            attron(COLOR_PAIR(12 + !((row + col) & 1)));
-            mvaddnwstr((row +  2 * color) * 5 + 5, col * 13 + 7 + 6, CIRCLE, 1);
-            attroff(COLOR_PAIR(12 + !((row + col) & 1)));
-        }
+    }
+    copy.board[row + (2 * color)][col].color = (game->turn == C_WHITE) ? C_WHITE : C_BLACK;
+    copy.board[row + (2 * color)][col].type = PAWN;
+    copy.board[row + color][col].type = NONE;
+    if (!is_check(&copy, (game->turn == C_WHITE) ? C_WHITE : C_BLACK, (t_pos){-1, -1}) && (game->selected.row == (6 - ((color == 1) ? 5 : 0))) && !(game->board[row + 2 - ((color == 1) ? 0 : 4)][col].type)) { // Did the pawn move + is the box2 free
+        attron(COLOR_PAIR(12 + !((row + col) & 1)));
+        mvaddnwstr((row +  2 * color) * 5 + 5, col * 13 + 7 + 6, CIRCLE, 1);
+        attroff(COLOR_PAIR(12 + !((row + col) & 1)));
     }
     copy.board[row + color][col + 1].color = (game->turn == C_WHITE) ? C_WHITE : C_BLACK;
     copy.board[row + color][col + 1].type = PAWN;
@@ -48,16 +50,16 @@ void display_pawn_in_danger(t_game *game) {
     int     color = (game->board[row][col].color == C_WHITE) ? -1 : 1;
     t_game  copy = *game;
 
-    copy.board[row + color][col + 1].color = (game->turn == C_WHITE) ? C_WHITE : C_BLACK;
-    copy.board[row + color][col + 1].type = PAWN;
+    copy.board[row + color][col - 1].color = (game->turn == C_WHITE) ? C_WHITE : C_BLACK;
+    copy.board[row + color][col - 1].type = PAWN;
     copy.board[row][col].type = NONE;
     if (!is_check(&copy, (game->turn == C_WHITE) ? C_WHITE : C_BLACK, (t_pos){-1, -1}) && game->selected.col - 1 >= 0 && game->board[game->selected.row + color][game->selected.col - 1].type && game->board[game->selected.row + color][game->selected.col - 1].color != game->turn) { // Can the pawn eat another piece (to the left)
         for (int i = 0; i < 5; i++)
             mvchgat((row + color) * 5 + i + 3, (col - 1) * 13 + 7, 13, A_BOLD, 17 - ((row + color + col - 1) & 1), NULL);
     }
-    copy.board[row + color][col - 1].color = (game->turn == C_WHITE) ? C_WHITE : C_BLACK;
-    copy.board[row + color][col - 1].type = PAWN;
-    copy.board[row + color][col + 1].type = NONE;
+    copy.board[row + color][col + 1].color = (game->turn == C_WHITE) ? C_WHITE : C_BLACK;
+    copy.board[row + color][col + 1].type = PAWN;
+    copy.board[row + color][col - 1].type = NONE;
     if (!is_check(&copy, (game->turn == C_WHITE) ? C_WHITE : C_BLACK, (t_pos){-1, -1}) && game->selected.col + 1 < 8 && game->board[game->selected.row + color][game->selected.col + 1].type && game->board[game->selected.row + color][game->selected.col + 1].color != game->turn) { // Can the pawn eat another piece (to the right)
         for (int i = 0; i < 5; i++)
             mvchgat((row + color) * 5 + i + 3, (col + 1) * 13 + 7, 13, A_BOLD, 17 - ((row + color + col + 1) & 1), NULL);
