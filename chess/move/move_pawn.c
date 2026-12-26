@@ -102,7 +102,7 @@ void en_passant(t_game *game) {
     int     col = game->selected.col;
     int     color = (game->board[row][col].color == 1) ? 1 : -1;
 
-    if (row + color > 7 || row + color < 0 || game->en_passant.col > 0)
+    if (row + color > 7 || row + color < 0 || col + color > 7 || col + color < 0 || game->en_passant.col < 0)
         return ;
     copy.board[game->en_passant.row + color][game->en_passant.col].color = (game->turn == C_WHITE) ? C_WHITE : C_BLACK;
     copy.board[game->en_passant.row + color][game->en_passant.col].type = PAWN;
@@ -118,9 +118,11 @@ void en_passant(t_game *game) {
         game->turn = (game->turn) ? 0 : 1;
         game->moves++;
     }
-    copy.board[game->en_passant.row + color][game->en_passant.col].type = NONE;
+    copy = *game;
     copy.board[game->en_passant.row - color][game->en_passant.col].color = (game->turn == C_WHITE) ? C_WHITE : C_BLACK;
     copy.board[game->en_passant.row - color][game->en_passant.col].type = PAWN;
+    copy.board[row][col].type = NONE;
+    copy.board[game->en_passant.row][game->en_passant.col].type = NONE;
     if (!is_check(&copy, (game->turn == C_WHITE) ? C_WHITE : C_BLACK, (t_pos){-1, -1}) && game->cursor.col == game->en_passant.col && game->cursor.row == game->en_passant.row + color && row == game->en_passant.row && col == game->en_passant.col - 1) {
         game->board[game->cursor.row][game->cursor.col].color = game->turn;
         game->board[game->cursor.row][game->cursor.col].type = PAWN;

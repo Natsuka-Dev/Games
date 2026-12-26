@@ -63,90 +63,83 @@ void display_king_info(t_game *game) {
             }
         }
     }
-    copy.board[row - 1][col].color = (game->turn == C_WHITE) ? C_WHITE : C_BLACK;
-    copy.board[row - 1][col].type = KING;
-    copy.board[row + 1][col].type = NONE;
-    if (game->selected.row - 1 >= 0 && !next_to_king(ennemy_king, row - 1, col)) {
-        if (!game->board[game->selected.row - 1][game->selected.col].type && !is_check(&copy, (game->turn == C_WHITE) ? C_WHITE : C_BLACK, (t_pos){game->selected.row - 1, game->selected.col}))
-            mvaddnwstr((row - 1) * 5 + 5, (col) * 13 + 7 + 6, CIRCLE, 1);
-        else if (!is_check(&copy, (game->turn == C_WHITE) ? C_WHITE : C_BLACK, (t_pos){row - 1, col}) && game->board[game->selected.row - 1][game->selected.col].type && game->board[game->selected.row - 1][game->selected.col].color != game->turn) {
-            for (int k = 0; k < 5; k++) {
-                mvchgat((game->selected.row - 1) * 5 + k + 3, (game->selected.col) * 13 + 7, 13, A_BOLD, 17 - (((game->selected.row - 1) + (game->selected.col)) & 1), NULL);
-            }
+    if (row + 1 < 8) {
+        copy.board[row + 1][col].color = (game->turn == C_WHITE) ? C_WHITE : C_BLACK;
+        copy.board[row + 1][col].type = ROOK;
+        copy.board[row][col].type = NONE;
+        if (!is_check(&copy, (game->turn == C_WHITE) ? C_WHITE : C_BLACK, (t_pos){row + 1, col}) && game->selected.row + 1 < 8 && game->selected.row + 1 == game->cursor.row && game->selected.col == game->cursor.col && (!game->board[game->cursor.row][game->cursor.col].type || game->board[row + 1][col].color != game->turn)) {
+            update_game_info(game);
+            return ;
         }
     }
-    copy.board[row][col + 1].color = (game->turn == C_WHITE) ? C_WHITE : C_BLACK;
-    copy.board[row][col + 1].type = KING;
-    copy.board[row - 1][col].type = NONE;
-    if (game->selected.col + 1 < 8 && !next_to_king(ennemy_king, row, col + 1)) {
-        if (!game->board[game->selected.row][game->selected.col + 1].type && !is_check(&copy, (game->turn == C_WHITE) ? C_WHITE : C_BLACK, (t_pos){game->selected.row, game->selected.col + 1}))
-            mvaddnwstr((row) * 5 + 5, (col + 1) * 13 + 7 + 6, CIRCLE, 1);
-        else if (!is_check(&copy, (game->turn == C_WHITE) ? C_WHITE : C_BLACK, (t_pos){row, col + 1}) && game->board[game->selected.row][game->selected.col + 1].type && game->board[game->selected.row][game->selected.col + 1].color != game->turn) {
-            for (int k = 0; k < 5; k++) {
-                mvchgat((game->selected.row) * 5 + k + 3, (game->selected.col + 1) * 13 + 7, 13, A_BOLD, 17 - (((game->selected.row) + (game->selected.col + 1)) & 1), NULL);
-            }
+    if (row - 1 >= 0) {
+        copy = *game;
+        copy.board[row - 1][col].color = (game->turn == C_WHITE) ? C_WHITE : C_BLACK;
+        copy.board[row - 1][col].type = ROOK;
+        copy.board[row][col].type = NONE;
+        if (!is_check(&copy, (game->turn == C_WHITE) ? C_WHITE : C_BLACK, (t_pos){row - 1, col}) && game->selected.row - 1 >= 0 && game->selected.row - 1 == game->cursor.row && game->selected.col == game->cursor.col && (!game->board[game->cursor.row][game->cursor.col].type || game->board[row - 1][col].color != game->turn)) {
+            update_game_info(game);
+            return ;
         }
     }
-    copy.board[row][col - 1].color = (game->turn == C_WHITE) ? C_WHITE : C_BLACK;
-    copy.board[row][col - 1].type = KING;
-    copy.board[row][col + 1].type = NONE;
-    if (game->selected.col - 1 >= 0 && !next_to_king(ennemy_king, row, col - 1)) {
-        if (!game->board[game->selected.row][game->selected.col - 1].type && !is_check(&copy, (game->turn == C_WHITE) ? C_WHITE : C_BLACK, (t_pos){game->selected.row, game->selected.col - 1}))
-            mvaddnwstr((row) * 5 + 5, (col - 1) * 13 + 7 + 6, CIRCLE, 1);
-        else if (!is_check(&copy, (game->turn == C_WHITE) ? C_WHITE : C_BLACK, (t_pos){row, col - 1}) && game->board[game->selected.row][game->selected.col - 1].type && game->board[game->selected.row][game->selected.col - 1].color != game->turn) {
-            for (int k = 0; k < 5; k++) {
-                mvchgat((game->selected.row) * 5 + k + 3, (game->selected.col - 1) * 13 + 7, 13, A_BOLD, 17 - (((game->selected.row) + (game->selected.col - 1)) & 1), NULL);
-            }
+    if (col + 1 < 8) {
+        copy = *game;
+        copy.board[row][col + 1].color = (game->turn == C_WHITE) ? C_WHITE : C_BLACK;
+        copy.board[row][col + 1].type = ROOK;
+        copy.board[row][col].type = NONE;
+        if (!is_check(&copy, (game->turn == C_WHITE) ? C_WHITE : C_BLACK, (t_pos){row, col + 1}) && game->selected.col + 1 < 8 && game->selected.col + 1 == game->cursor.col && game->selected.row == game->cursor.row && (!game->board[game->cursor.row][game->cursor.col].type || game->board[row][col + 1].color != game->turn)) {
+            update_game_info(game);
+            return ;
         }
     }
-    attron(COLOR_PAIR(12 + ((row + col) & 1)));
-    attron(COLOR_PAIR(12 + !((row + col) & 1)));
-    copy.board[row + 1][col + 1].color = (game->turn == C_WHITE) ? C_WHITE : C_BLACK;
-    copy.board[row + 1][col + 1].type = KING;
-    copy.board[row][col - 1].type = NONE;
-    if (game->selected.row + 1 < 8 && game->selected.col + 1 < 8 && !next_to_king(ennemy_king, row + 1, col + 1)) {
-        if (!game->board[game->selected.row + 1][game->selected.col + 1].type && !is_check(&copy, (game->turn == C_WHITE) ? C_WHITE : C_BLACK, (t_pos){game->selected.row + 1, game->selected.col + 1}))
-            mvaddnwstr((row + 1) * 5 + 5, (col + 1) * 13 + 7 + 6, CIRCLE, 1);
-        else if (!is_check(&copy, (game->turn == C_WHITE) ? C_WHITE : C_BLACK, (t_pos){row + 1, col + 1}) && game->board[game->selected.row + 1][game->selected.col + 1].type && game->board[game->selected.row + 1][game->selected.col + 1].color != game->turn) {
-            for (int k = 0; k < 5; k++) {
-                mvchgat((game->selected.row + 1) * 5 + k + 3, (game->selected.col + 1) * 13 + 7, 13, A_BOLD, 17 - (((game->selected.row + 1) + (game->selected.col + 1)) & 1), NULL);
-            }
+    if (col - 1 >= 0) {
+        copy = *game;
+        copy.board[row][col - 1].color = (game->turn == C_WHITE) ? C_WHITE : C_BLACK;
+        copy.board[row][col - 1].type = ROOK;
+        copy.board[row][col].type = NONE;
+        if (!is_check(&copy, (game->turn == C_WHITE) ? C_WHITE : C_BLACK, (t_pos){row, col - 1}) && game->selected.col - 1 >= 0 && game->selected.col - 1 == game->cursor.col && game->selected.row == game->cursor.row && (!game->board[game->cursor.row][game->cursor.col].type || game->board[row][col - 1].color != game->turn)) {
+            update_game_info(game);
+            return ;
         }
     }
-    copy.board[row - 1][col - 1].color = (game->turn == C_WHITE) ? C_WHITE : C_BLACK;
-    copy.board[row - 1][col - 1].type = KING;
-    copy.board[row + 1][col + 1].type = NONE;
-    if (game->selected.row - 1 >= 0 && game->selected.col - 1 >= 0 && !next_to_king(ennemy_king, row - 1, col - 1)) {
-        if (!game->board[game->selected.row - 1][game->selected.col - 1].type && !is_check(&copy, (game->turn == C_WHITE) ? C_WHITE : C_BLACK, (t_pos){game->selected.row - 1, game->selected.col - 1}))
-            mvaddnwstr((row - 1) * 5 + 5, (col - 1) * 13 + 7 + 6, CIRCLE, 1);
-        else if (!is_check(&copy, (game->turn == C_WHITE) ? C_WHITE : C_BLACK, (t_pos){row - 1, col - 1}) && game->board[game->selected.row - 1][game->selected.col - 1].type && game->board[game->selected.row - 1][game->selected.col - 1].color != game->turn) {
-            for (int k = 0; k < 5; k++) {
-                mvchgat((game->selected.row - 1) * 5 + k + 3, (game->selected.col - 1) * 13 + 7, 13, A_BOLD, 17 - (((game->selected.row - 1) + (game->selected.col - 1)) & 1), NULL);
-            }
+    if (row + 1 < 8 && col + 1 < 8) {
+        copy = *game;
+        copy.board[row + 1][col + 1].color = (game->turn == C_WHITE) ? C_WHITE : C_BLACK;
+        copy.board[row + 1][col + 1].type = ROOK;
+        copy.board[row][col].type = NONE;
+        if (!is_check(&copy, (game->turn == C_WHITE) ? C_WHITE : C_BLACK, (t_pos){row + 1, col + 1}) && game->selected.row + 1 < 8 && game->selected.col + 1 < 8 && game->selected.row + 1 == game->cursor.row && game->selected.col + 1 == game->cursor.col && (!game->board[game->cursor.row][game->cursor.col].type || game->board[row + 1][col + 1].color != game->turn)) {
+            update_game_info(game);
+            return ;
         }
     }
-    copy.board[row + 1][col - 1].color = (game->turn == C_WHITE) ? C_WHITE : C_BLACK;
-    copy.board[row + 1][col - 1].type = KING;
-    copy.board[row - 1][col - 1].type = NONE;
-    if (game->selected.row + 1 < 8 && game->selected.col - 1 >= 0 && !next_to_king(ennemy_king, row + 1, col - 1)) {
-        if (!game->board[game->selected.row + 1][game->selected.col - 1].type && !is_check(&copy, (game->turn == C_WHITE) ? C_WHITE : C_BLACK, (t_pos){game->selected.row + 1, game->selected.col - 1}))
-            mvaddnwstr((row + 1) * 5 + 5, (col - 1) * 13 + 7 + 6, CIRCLE, 1);
-        else if (!is_check(&copy, (game->turn == C_WHITE) ? C_WHITE : C_BLACK, (t_pos){row + 1, col - 1}) && game->board[game->selected.row + 1][game->selected.col - 1].type && game->board[game->selected.row + 1][game->selected.col - 1].color != game->turn) {
-            for (int k = 0; k < 5; k++) {
-                mvchgat((game->selected.row + 1) * 5 + k + 3, (game->selected.col - 1) * 13 + 7, 13, A_BOLD, 17 - (((game->selected.row + 1) + (game->selected.col - 1)) & 1), NULL);
-            }
+    if (row - 1 >= 0 && col - 1 >= 0) {
+        copy = *game;
+        copy.board[row - 1][col - 1].color = (game->turn == C_WHITE) ? C_WHITE : C_BLACK;
+        copy.board[row - 1][col - 1].type = ROOK;
+        copy.board[row][col].type = NONE;
+        if (!is_check(&copy, (game->turn == C_WHITE) ? C_WHITE : C_BLACK, (t_pos){row - 1, col - 1}) && game->selected.row - 1 >= 0 && game->selected.col - 1 >= 0 && game->selected.row - 1 == game->cursor.row && game->selected.col - 1 == game->cursor.col && (!game->board[game->cursor.row][game->cursor.col].type || game->board[row - 1][col - 1].color != game->turn)) {
+            update_game_info(game);
+            return ;
         }
     }
-    copy.board[row - 1][col + 1].color = (game->turn == C_WHITE) ? C_WHITE : C_BLACK;
-    copy.board[row - 1][col + 1].type = KING;
-    copy.board[row + 1][col - 1].type = NONE;
-    if (game->selected.row - 1 >= 0 && game->selected.col + 1 < 8 && !next_to_king(ennemy_king, row - 1, col + 1)) {
-        if (!game->board[game->selected.row - 1][game->selected.col + 1].type && !is_check(&copy, (game->turn == C_WHITE) ? C_WHITE : C_BLACK, (t_pos){game->selected.row - 1, game->selected.col + 1}))
-            mvaddnwstr((row - 1) * 5 + 5, (col + 1) * 13 + 7 + 6, CIRCLE, 1);
-        else if (!is_check(&copy, (game->turn == C_WHITE) ? C_WHITE : C_BLACK, (t_pos){row - 1, col + 1}) && game->board[game->selected.row - 1][game->selected.col + 1].type && game->board[game->selected.row - 1][game->selected.col + 1].color != game->turn) {
-            for (int k = 0; k < 5; k++) {
-                mvchgat((game->selected.row - 1) * 5 + k + 3, (game->selected.col + 1) * 13 + 7, 13, A_BOLD, 17 - (((game->selected.row - 1) + (game->selected.col + 1)) & 1), NULL);
-            }
+    if (row - 1 >= 0 && col + 1 < 8) {
+        copy = *game;
+        copy.board[row - 1][col + 1].color = (game->turn == C_WHITE) ? C_WHITE : C_BLACK;
+        copy.board[row - 1][col + 1].type = ROOK;
+        copy.board[row][col].type = NONE;
+        if (!is_check(&copy, (game->turn == C_WHITE) ? C_WHITE : C_BLACK, (t_pos){row - 1, col + 1}) && game->selected.row - 1 >= 0 && game->selected.col + 1 < 8 && game->selected.row - 1 == game->cursor.row && game->selected.col + 1 == game->cursor.col && (!game->board[game->cursor.row][game->cursor.col].type || game->board[row - 1][col + 1].color != game->turn)) {
+            update_game_info(game);
+            return ;
+        }
+    }
+    if (row + 1 < 8 && col - 1 >= 0) {
+        copy = *game;
+        copy.board[row + 1][col - 1].color = (game->turn == C_WHITE) ? C_WHITE : C_BLACK;
+        copy.board[row + 1][col - 1].type = ROOK;
+        copy.board[row][col].type = NONE;
+        if (!is_check(&copy, (game->turn == C_WHITE) ? C_WHITE : C_BLACK, (t_pos){row + 1, col - 1}) && game->selected.row + 1 < 8 && game->selected.col - 1 >= 0 && game->selected.row + 1 == game->cursor.row && game->selected.col - 1 == game->cursor.col && (!game->board[game->cursor.row][game->cursor.col].type || game->board[row + 1][col - 1].color != game->turn)) {
+            update_game_info(game);
+            return ;
         }
     }
     castling_info(game);
