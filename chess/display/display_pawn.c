@@ -2,6 +2,22 @@
 
 #include "../all.h"
 
+static int en_passant_possible(t_game *game, int color) { // 1 if the selected pawn can take en passant without leaving its king in check
+    int     row = game->selected.row;
+    int     col = game->selected.col;
+    t_game  copy = *game;
+
+    if (game->en_passant.col < 0 || row != game->en_passant.row || (col != game->en_passant.col - 1 && col != game->en_passant.col + 1))
+        return (0);
+    if (game->en_passant.row + color < 0 || game->en_passant.row + color > 7)
+        return (0);
+    copy.board[game->en_passant.row + color][game->en_passant.col].color = (game->turn == C_WHITE) ? C_WHITE : C_BLACK;
+    copy.board[game->en_passant.row + color][game->en_passant.col].type = PAWN; // the pawn lands behind the pawn it takes
+    copy.board[row][col].type = NONE; // its start square is now empty
+    copy.board[game->en_passant.row][game->en_passant.col].type = NONE; // the taken pawn leaves the board
+    return (!is_check(&copy, (game->turn == C_WHITE) ? C_WHITE : C_BLACK, (t_pos){-1, -1}));
+}
+
 void display_pawn_circles(t_game *game) { // pion
     int row = game->selected.row;
     int col = game->selected.col;
@@ -29,27 +45,10 @@ void display_pawn_circles(t_game *game) { // pion
             attroff(COLOR_PAIR(12 + !((row + col) & 1)));
         }
     }
-    copy = *game;
-    if (!(row + (1 * color) > 7) && !(row + (1 * color)< 0) && (col + 1) < 8) {
-        copy.board[row + color][col + 1].color = (game->turn == C_WHITE) ? C_WHITE : C_BLACK;
-        copy.board[row + color][col + 1].type = PAWN;
-        copy.board[row][col].type = NONE;
-        if (!is_check(&copy, (game->turn == C_WHITE) ? C_WHITE : C_BLACK, (t_pos){-1, -1}) && game->selected.row == game->en_passant.row && game->selected.col == game->en_passant.col - 1) {
-            attron(COLOR_PAIR(12 + ((game->en_passant.row + game->en_passant.col) & 1)));
-            mvaddnwstr((row + color) * 5 + 5, (col + 1) * 13 + 7 + 6, CIRCLE, 1);
-            attroff(COLOR_PAIR(12 + ((game->en_passant.row + game->en_passant.col) & 1)));
-        }
-    }
-    copy = *game;
-    if (col - 1 >= 0) {
-        copy.board[row + color][col - 1].color = (game->turn == C_WHITE) ? C_WHITE : C_BLACK;
-        copy.board[row + color][col - 1].type = PAWN;
-        copy.board[row][col].type = NONE;
-        if (!is_check(&copy, (game->turn == C_WHITE) ? C_WHITE : C_BLACK, (t_pos){-1, -1}) && game->selected.row == game->en_passant.row && game->selected.col == game->en_passant.col + 1) {
-            attron(COLOR_PAIR(12 + ((game->en_passant.row + game->en_passant.col) & 1)));
-            mvaddnwstr((row + color) * 5 + 5, (col - 1) * 13 + 7 + 6, CIRCLE, 1);
-            attroff(COLOR_PAIR(12 + ((game->en_passant.row + game->en_passant.col) & 1)));
-        }
+    if (en_passant_possible(game, color)) {
+        attron(COLOR_PAIR(12 + ((game->en_passant.row + game->en_passant.col) & 1)));
+        mvaddnwstr((game->en_passant.row + color) * 5 + 5, game->en_passant.col * 13 + 7 + 6, CIRCLE, 1);
+        attroff(COLOR_PAIR(12 + ((game->en_passant.row + game->en_passant.col) & 1)));
     }
 }
 
@@ -78,7 +77,7 @@ void display_pawn_in_danger(t_game *game) {
             mvchgat((row + color) * 5 + i + 3, (col + 1) * 13 + 7, 13, A_BOLD, 17 - ((row + color + col + 1) & 1), NULL);
         }
     }
-    if (!is_check(&copy, (game->turn == C_WHITE) ? C_WHITE : C_BLACK, (t_pos){-1, -1}) && (game->en_passant.col == game->selected.col + 1 || game->en_passant.col == game->selected.col - 1) && game->en_passant.row == game->selected.row) {
+    if (en_passant_possible(game, color)) {
         for (int k = 0; k < 5; k++) {
             mvchgat((game->en_passant.row) * 5 + k + 3, (game->en_passant.col) * 13 + 7, 13, A_BOLD, 17 - (((game->en_passant.row) + (game->en_passant.col)) & 1), NULL);
         }

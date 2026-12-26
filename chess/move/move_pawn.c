@@ -44,7 +44,7 @@ void eat_with_pawn(t_game *game, int row, int col) {
 
     if (cursor_row > 7 || cursor_col > 7 || cursor_col < 0 || cursor_row < 0)
         return ;
-    copy.board[row + color][cursor_col].color;
+    copy.board[row + color][cursor_col].color = game->turn;
     copy.board[row + color][cursor_col].type = PAWN;
     copy.board[row][col].type = NONE;
     if (!is_check(&copy, (game->turn == C_WHITE) ? C_WHITE : C_BLACK, (t_pos){-1, -1}) && game->board[cursor_row][cursor_col].type && game->turn != game->board[cursor_row][cursor_col].color && cursor_row == row + color && (cursor_col == col + color || cursor_col == col - color)) {
