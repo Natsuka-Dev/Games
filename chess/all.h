@@ -37,30 +37,30 @@ typedef struct s_game { // en passant a rajouter
 }   t_game;
 
 /* APPROVED FUNCIONS */
+void    board_display(t_game *game, wint_t key);
 void    game_init(t_game *game);
 void    set_colors(void);
-void    board_display(t_game *game, wint_t key);
-void    selected(t_game *game, wint_t key);
 void    display_pieces(t_game *game);
 void    display_menu(t_game *game);
+void    display_pawn_info(t_game *game);
+int     display_rook_info(t_game *game, t_pos pos);
+int     display_bishop_info(t_game *game, t_pos pos);
+void    display_queen_info(t_game *game);
+int     display_knight_info(t_game *game, t_pos pos);
+int     display_king_info(t_game *game, t_pos pos);
 void    move_cursor(t_game *game, wint_t key);
 void    move_pawn(t_game *game);
 void    move_all_pieces(t_game *game, wint_t key);
-void    promotion(t_game *game);
 void    move_promotion_cursor(wint_t key, int *limit);
-void    display_pawn_info(t_game *game);
-void    display_rook_info(t_game *game);
 void    move_rook(t_game *game);
-void    display_bishop_info(t_game *game);
 void    move_bishop(t_game *game);
-void    display_queen_info(t_game *game);
 void    move_queen(t_game *game);
-void    display_knight_info(t_game *game);
 void    move_knight(t_game *game);
-void    display_king_info(t_game *game);
 void    move_king(t_game *game);
+void    promotion(t_game *game);
 void    cancel_castling(t_game *game);
 bool    is_check(t_game *game, t_color color, t_pos pos);
+void    selected(t_game *game, wint_t key);
 t_pos   king_pos(t_game *game, t_color color);
 
 /* TESTING FUNCIONS */
