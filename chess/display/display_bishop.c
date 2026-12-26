@@ -28,11 +28,14 @@ int display_bishop_info(t_game *game, t_pos pos) {
                     solutions++;
                     mvaddnwstr((row + sign[a] * i) * 5 + 5, (col + sign[b] * i) * 13 + 7 + 6, CIRCLE, 1);
                 }
-                else if (!is_check(&copy, (game->turn == C_WHITE) ? C_WHITE : C_BLACK, (t_pos){-1, -1}) && game->board[row + sign[a] * i][col + sign[b] * i].type && game->board[row + sign[a] * i][col + sign[b] * i].color == game->turn) {
+                else if (!is_check(&copy, (game->turn == C_WHITE) ? C_WHITE : C_BLACK, (t_pos){-1, -1}) && game->board[row + sign[a] * i][col + sign[b] * i].type && game->board[row + sign[a] * i][col + sign[b] * i].color != game->turn) {
                     for (int k = 0; k < 5; k++)
                         mvchgat((row + sign[a] * i) * 5 + k + 3, (col + sign[b] * i) * 13 + 7, 13, A_BOLD, 17 - (((row + sign[a] * i) + (col + sign[b] * i)) & 1), NULL);
-                    return (++solutions);
+                    solutions++;
+                    break ;
                 }
+                if (game->board[row + sign[a] * i][col + sign[b] * i].type) // a piece stops the diagonal
+                    break ;
             }
         }
     }
