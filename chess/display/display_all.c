@@ -31,10 +31,10 @@ void board_display(t_game *game, wint_t key) {
     display_pieces(game);
     display_pawn_info(game);
     display_rook_info(game);
-    display_bishop_info(game);
+    display_bishop_info(game, (t_pos){-1, -1});
     display_queen_info(game);
     display_knight_info(game);
-    display_king_info(game);
+    display_king_info(game, (t_pos){-1, -1});
     move_cursor(game, key);
     is_check(game, game->turn, (t_pos){-1, -1});
     display_menu(game);
